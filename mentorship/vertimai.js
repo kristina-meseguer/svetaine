@@ -69,7 +69,7 @@ t64: "<b>Xclusiv Edits programa dovanų.</b> Montažo programa kompiuteriui, kur
 t65: "<b>Kursas „Kaip pradėti filmuotis“.</b> Viskas apie pirmus žingsnius prieš kamerą.",
 t66: "<b>200 kabliukų rinkinys.</b> Paruošti pirmi sakiniai reels, suskirstyti pagal tipus.",
 t67: "<b>Gidai ir paruošti promptai.</b> Išsamus gidas kiekvienai temai ir Claude įgūdžiai, kuriuos naudoji iš karto.",
-t68: "<b>Matomumas mano auditorijai.</b> Tavo pasiekimus pristatau savo socialiniuose tinkluose, kur mane seka virš 200 000 žmonių.",
+t68: "<b>Matomumas mano auditorijai.</b> Kai sutvarkai profilį, paleidi produktą ir uždirbi pirmus pinigus, tave parodau savo socialiniuose tinkluose, kur mane seka virš 200 000 žmonių.",
 t69: "<b>Planas kitiems trims mėnesiams.</b> Asmeninis tęsinys, kad po mentorystės žinotum, kaip augti toliau.",
 t70: "Dvylikos savaičių <span>kelias</span>",
 t71: "Trys mėnesiai, trys etapai. Kiekviena savaitė remiasi ankstesne.",
@@ -118,12 +118,12 @@ t116: "Kasdienė pagalba WhatsApp ir atgalinis ryšys kas savaitę",
 t117: "Zoom susitikimai pagal poreikį",
 t118: "Visi bonusai įskaičiuoti, Xclusiv Edits programa dovanų",
 t119: "Pradžia tau patogiu metu",
-t120: "<b>Jei per tris mėnesius darysi užduotis, rezultatą pamatysi savo skaičiuose.</b>",
-t121: "Vietų nedaug, nes kiekvienam skiriu laiko kasdien. · <a href=\"programa.pdf\" target=\"_blank\">Atsisiųsk programą (PDF)</a>",
+t120: "<b>Dirbam, kol uždirbsi pirmus pinigus.</b> Jei kiekvieną savaitę atlieki užduotis, bet per tris mėnesius pinigų iš savo produkto ar paslaugos dar nėra, toliau dirbam nemokamai, iki trijų mėnesių.",
+t121: "Per mėnesį priimu tik 3 žmones. Ši kaina galioja pirmiems, vėliau ji kils. · <a href=\"programa.pdf\" target=\"_blank\">Atsisiųsti programą (PDF)</a>",
 t122: "12 savaičių, asmeniškai",
 t123: "Kristina Meseguer · Privati mentorystė",
 t124: "Kasdien",
-t125: "Arba išsimokėtinai: <b>3 × 550 €</b>, kiekvieną mėnesį mokama į priekį, pasirašius sutartį."
+t125: "Arba dalimis: <b>3 × 400 €</b>, kiekvieną mėnesį mokama į priekį, pasirašius sutartį."
 },
 
 ru: {
@@ -195,7 +195,7 @@ t64: "<b>Программа Xclusiv Edits в подарок.</b> Програм�
 t65: "<b>Курс «Как начать сниматься».</b> Всё о первых шагах перед камерой.",
 t66: "<b>200 крючков.</b> Готовые первые фразы для reels, разделённые по типам.",
 t67: "<b>Гайды и готовые промпты.</b> Подробный гайд по каждой теме и навыки Claude, которые ты используешь сразу.",
-t68: "<b>Видимость для моей аудитории.</b> Я показываю твои достижения в своих соцсетях, где на меня подписаны более 200 000 человек.",
+t68: "<b>Видимость для моей аудитории.</b> Когда ты оформишь профиль, запустишь продукт и заработаешь первые деньги, я покажу тебя в своих соцсетях, где на меня подписаны более 200 000 человек.",
 t69: "<b>План на следующие три месяца.</b> Личное продолжение, чтобы после менторства было понятно, как расти дальше.",
 t70: "Путь на двенадцать <span>недель</span>",
 t71: "Три месяца, три этапа. Каждая неделя опирается на предыдущую.",
@@ -244,12 +244,12 @@ t116: "Ежедневная поддержка в WhatsApp и обратная �
 t117: "Встречи в Zoom по необходимости",
 t118: "Все бонусы включены, программа Xclusiv Edits в подарок",
 t119: "Старт в удобное для тебя время",
-t120: "<b>Если три месяца выполнять задания, результат будет виден в твоих цифрах.</b>",
-t121: "Мест немного, потому что каждому я уделяю время каждый день. · <a href=\"program.pdf\" target=\"_blank\">Скачать программу (PDF, на английском)</a>",
+t120: "<b>Работаем, пока ты не заработаешь первые деньги.</b> Если ты каждую неделю выполняешь задания, но через три месяца доходов от своего продукта или услуги ещё нет, продолжаем бесплатно, до трёх месяцев.",
+t121: "Я беру только 3 человек в месяц. Эта цена действует для первых, потом она вырастет. · <a href=\"program.pdf\" target=\"_blank\">Скачать программу (PDF)</a>",
 t122: "12 недель, один на один",
 t123: "Kristina Meseguer · Личное менторство",
 t124: "Каждый день",
-t125: "Или в рассрочку: <b>3 × 550 €</b>, каждый месяц оплачивается вперёд, по подписанному договору."
+t125: "Или частями: <b>3 × 400 €</b>, каждый месяц оплачивается вперёд, по подписанному договору."
 },
 
 es: {
@@ -321,7 +321,7 @@ t64: "<b>La app Xclusiv Edits de regalo.</b> Una app de edición de vídeo para 
 t65: "<b>El curso «Cómo empezar a grabarte».</b> Todo sobre tus primeros pasos frente a la cámara.",
 t66: "<b>200 ganchos.</b> Primeras frases listas para reels, ordenadas por tipo.",
 t67: "<b>Guías y prompts listos.</b> Una guía detallada para cada tema y skills de Claude que usas desde el primer día.",
-t68: "<b>Visibilidad ante mi audiencia.</b> Muestro tus logros en mis redes sociales, donde me siguen más de 200.000 personas.",
+t68: "<b>Visibilidad ante mi audiencia.</b> Cuando termines tu perfil, lances tu producto y ganes tu primer dinero, te muestro en mis redes sociales, donde me siguen más de 200.000 personas.",
 t69: "<b>Un plan para los próximos tres meses.</b> Una continuación personal, para que sepas cómo seguir creciendo después.",
 t70: "Tu camino de doce <span>semanas</span>",
 t71: "Tres meses, tres etapas. Cada semana se apoya en la anterior.",
@@ -370,11 +370,11 @@ t116: "Apoyo diario por WhatsApp y feedback cada semana",
 t117: "Llamadas por Zoom cuando las necesites",
 t118: "Todos los bonus incluidos, con la app Xclusiv Edits de regalo",
 t119: "Empiezas cuando mejor te venga",
-t120: "<b>Si haces el trabajo durante estos tres meses, lo verás en tus números.</b>",
-t121: "Hay pocas plazas, porque a cada persona le dedico tiempo cada día. · <a href=\"program.pdf\" target=\"_blank\">Descarga el programa (PDF, en inglés)</a>",
+t120: "<b>Trabajamos hasta que ganes tu primer dinero.</b> Si cumples tus tareas cada semana pero a los tres meses aún no tienes ingresos de tu producto o servicio, seguimos gratis, hasta tres meses más.",
+t121: "Solo acepto 3 personas al mes. Este precio es para los primeros y después subirá. · <a href=\"program.pdf\" target=\"_blank\">Descargar el programa (PDF)</a>",
 t122: "12 semanas, uno a uno",
 t123: "Kristina Meseguer · Mentoría privada",
 t124: "Cada día",
-t125: "O a plazos: <b>3 × 550 €</b>, cada mes se paga por adelantado, con un contrato firmado."
+t125: "O en tres pagos: <b>3 × 400 €</b>, cada mes se paga por adelantado, con un contrato firmado."
 }
 };

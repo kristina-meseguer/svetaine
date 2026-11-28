@@ -1,6 +1,36 @@
 {
   "redirects": [
     {
+      "source": "/kursas",
+      "destination": "/mentorship/?lang=lt",
+      "permanent": false
+    },
+    {
+      "source": "/kursas/",
+      "destination": "/mentorship/?lang=lt",
+      "permanent": false
+    },
+    {
+      "source": "/mokymai",
+      "destination": "/mentorship/?lang=lt",
+      "permanent": false
+    },
+    {
+      "source": "/mokymai/",
+      "destination": "/mentorship/?lang=lt",
+      "permanent": false
+    },
+    {
+      "source": "/mentoryste",
+      "destination": "/mentorship/?lang=lt",
+      "permanent": false
+    },
+    {
+      "source": "/mentoryste/",
+      "destination": "/mentorship/?lang=lt",
+      "permanent": false
+    },
+    {
       "source": "/",
       "has": [
         {
@@ -8,7 +38,7 @@
           "value": "claude-code-mokymai.vercel.app"
         }
       ],
-      "destination": "/kursas/",
+      "destination": "/mentorship/?lang=lt",
       "permanent": false
     },
     {
@@ -30,7 +60,7 @@
           "value": "claude-code-mokymai.vercel.app"
         }
       ],
-      "destination": "/kursas/?is=threads",
+      "destination": "/mentorship/?lang=lt",
       "permanent": false
     },
     {
