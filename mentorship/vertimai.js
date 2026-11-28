@@ -118,12 +118,11 @@ t116: "Kasdienė pagalba WhatsApp ir atgalinis ryšys kas savaitę",
 t117: "Zoom susitikimai pagal poreikį",
 t118: "Visi bonusai įskaičiuoti, Xclusiv Edits programa dovanų",
 t119: "Pradžia tau patogiu metu",
-t120: "<b>Dirbam, kol uždirbsi pirmus pinigus.</b> Jei kiekvieną savaitę atlieki užduotis, bet per tris mėnesius pinigų iš savo produkto ar paslaugos dar nėra, toliau dirbam nemokamai, iki trijų mėnesių.",
 t121: "Per mėnesį priimu tik 3 žmones. Ši kaina galioja pirmiems, vėliau ji kils. · <a href=\"programa.pdf\" target=\"_blank\">Atsisiųsti programą (PDF)</a>",
 t122: "12 savaičių, asmeniškai",
 t123: "Kristina Meseguer · Privati mentorystė",
 t124: "Kasdien",
-t125: "Arba dalimis: <b>3 × 400 €</b>, kiekvieną mėnesį mokama į priekį, pasirašius sutartį."
+t125: "Arba dalimis: <b>3 × 450 €</b>, kiekvieną mėnesį mokama į priekį, pasirašius sutartį."
 },
 
 ru: {
@@ -244,12 +243,11 @@ t116: "Ежедневная поддержка в WhatsApp и обратная �
 t117: "Встречи в Zoom по необходимости",
 t118: "Все бонусы включены, программа Xclusiv Edits в подарок",
 t119: "Старт в удобное для тебя время",
-t120: "<b>Работаем, пока ты не заработаешь первые деньги.</b> Если ты каждую неделю выполняешь задания, но через три месяца доходов от своего продукта или услуги ещё нет, продолжаем бесплатно, до трёх месяцев.",
 t121: "Я беру только 3 человек в месяц. Эта цена действует для первых, потом она вырастет. · <a href=\"program.pdf\" target=\"_blank\">Скачать программу (PDF)</a>",
 t122: "12 недель, один на один",
 t123: "Kristina Meseguer · Личное менторство",
 t124: "Каждый день",
-t125: "Или частями: <b>3 × 400 €</b>, каждый месяц оплачивается вперёд, по подписанному договору."
+t125: "Или частями: <b>3 × 450 €</b>, каждый месяц оплачивается вперёд, по подписанному договору."
 },
 
 es: {
@@ -370,11 +368,10 @@ t116: "Apoyo diario por WhatsApp y feedback cada semana",
 t117: "Llamadas por Zoom cuando las necesites",
 t118: "Todos los bonus incluidos, con la app Xclusiv Edits de regalo",
 t119: "Empiezas cuando mejor te venga",
-t120: "<b>Trabajamos hasta que ganes tu primer dinero.</b> Si cumples tus tareas cada semana pero a los tres meses aún no tienes ingresos de tu producto o servicio, seguimos gratis, hasta tres meses más.",
 t121: "Solo acepto 3 personas al mes. Este precio es para los primeros y después subirá. · <a href=\"program.pdf\" target=\"_blank\">Descargar el programa (PDF)</a>",
 t122: "12 semanas, uno a uno",
 t123: "Kristina Meseguer · Mentoría privada",
 t124: "Cada día",
-t125: "O en tres pagos: <b>3 × 400 €</b>, cada mes se paga por adelantado, con un contrato firmado."
+t125: "O en tres pagos: <b>3 × 450 €</b>, cada mes se paga por adelantado, con un contrato firmado."
 }
 };
