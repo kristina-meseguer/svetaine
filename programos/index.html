@@ -1,0 +1,613 @@
+<!doctype html>
+<html lang="lt">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mentorystė ir Claude Code įdiegimas · Kristina Meseguer</title>
+<meta name="description" content="Trys būdai dirbti su Kristina Meseguer: Claude Code įdiegimas, mėnuo arba du mėnesiai mentorystės. Claude Code, soc. tinklai, marketingas ir psichologija, išeinat su gatavu rezultatu.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sofia+Sans+Extra+Condensed:wght@200;300;400;500&family=Noto+Serif+Display:ital,wght@1,300;1,400&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* Naujas stilius (brand book 2027): popierius, anglis, akmuo, pagrindinė spalva šokoladas */
+:root{
+  --bg:#F3F1EC; --ink:#111111; --mid:#8C8A86; --line:#D9D6D0; --white:#FFFFFF;
+  --brand:#3B2418; --brand2:#5A3A28; --soft:#C9BBAE;
+  --head:'Sofia Sans Extra Condensed',sans-serif; --acc:'Noto Serif Display',serif; --body:'Inter',sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--ink);font-family:var(--body);font-size:17px;line-height:1.6;-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%}
+a{color:inherit}
+b{font-weight:600}
+.wrap{max-width:1120px;margin:0 auto;padding:0 28px}
+em{font-family:var(--acc);font-style:italic;font-weight:300;letter-spacing:0;color:var(--brand)}
+h1,h2,h3{font-family:var(--head);font-weight:300;text-transform:lowercase;line-height:.95;letter-spacing:.005em}
+h2{font-size:clamp(48px,7vw,89px);margin-bottom:18px}
+h3{font-size:34px;font-weight:400}
+.kick{font-family:var(--head);font-size:20px;letter-spacing:.14em;text-transform:lowercase;color:var(--mid)}
+.lead{color:#3a3936;max-width:620px}
+section{padding:96px 0;border-top:1px solid var(--line)}
+
+/* Viršus */
+.top{display:flex;justify-content:space-between;align-items:center;padding:20px 0;gap:16px}
+.logo img{height:68px;width:auto}
+.lang{display:flex;gap:2px}
+.lang button{all:unset;cursor:pointer;font-family:var(--head);font-size:19px;letter-spacing:.08em;padding:4px 10px;border:1px solid transparent;border-radius:999px;color:var(--mid)}
+.lang button:hover{color:var(--brand)}
+.lang button.on{border-color:var(--brand);color:var(--brand)}
+
+.hero{display:grid;grid-template-columns:1.2fr .8fr;gap:56px;align-items:center;padding:40px 0 96px}
+.hero h1{font-size:clamp(64px,9.5vw,144px);margin:14px 0 26px}
+.hero h1 em{display:block;font-size:.62em;line-height:1.05;margin-top:8px}
+.hero .lead{font-size:19px;margin-bottom:34px}
+.frame{border:1px solid var(--line);padding:12px;background:var(--white)}
+.frame img{width:100%;aspect-ratio:4/5;object-fit:cover;object-position:center 25%}
+.stat{display:flex;gap:16px;align-items:baseline;margin-top:38px}
+.stat b{font-family:var(--head);font-weight:300;font-size:55px;line-height:1;color:var(--brand);white-space:nowrap}
+.stat span{color:var(--mid);font-size:15px}
+
+.btns{display:flex;gap:14px;flex-wrap:wrap}
+.btn{display:inline-block;background:var(--brand);color:var(--bg);font-family:var(--head);font-size:23px;font-weight:400;letter-spacing:.06em;text-transform:lowercase;padding:13px 30px 12px;text-decoration:none;transition:background .2s}
+.btn:hover{background:var(--brand2)}
+.btn.ghost{background:transparent;color:var(--brand);border:1px solid var(--brand)}
+.btn.ghost:hover{background:var(--brand);color:var(--bg)}
+
+/* Kodėl */
+.three{display:grid;grid-template-columns:repeat(3,1fr);gap:34px;margin:46px 0 54px}
+.three .n{font-family:var(--head);color:var(--brand);font-size:20px}
+.three h3{margin:8px 0 10px}
+.three p{color:#3a3936}
+.more{display:grid;grid-template-columns:.8fr 1.2fr;gap:56px;align-items:start}
+.list{list-style:none}
+.list li{padding:15px 0;border-bottom:1px solid var(--line)}
+.list li:first-child{border-top:1px solid var(--line)}
+
+/* Produktai */
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:46px;align-items:stretch}
+.card{background:var(--white);border:1px solid var(--line);padding:34px 28px;display:flex;flex-direction:column}
+.card.main{background:var(--brand);color:var(--bg);border-color:var(--brand)}
+.card .tag{font-family:var(--head);font-size:18px;letter-spacing:.12em;text-transform:lowercase;color:var(--mid)}
+.card.main .tag,.card.main .time{color:var(--soft)}
+.card h3{font-size:44px;margin:10px 0 6px}
+.price{font-family:var(--head);font-weight:200;font-size:72px;line-height:1;margin:10px 0 4px;color:var(--brand);white-space:nowrap}
+.card.main .price{color:var(--bg)}
+.time{font-size:14px;color:var(--mid);margin-bottom:18px}
+.for{font-size:15.5px;margin-bottom:18px;padding-bottom:18px;border-bottom:1px solid var(--line)}
+.card.main .for{border-color:#6b5243}
+.card ul{list-style:none;margin-bottom:18px}
+.card li{position:relative;padding:6px 0 6px 22px;font-size:15.5px}
+.card li:before{content:"//";position:absolute;left:0;font-family:var(--head);color:var(--mid)}
+.card.main li:before{color:var(--soft)}
+.card .small{font-size:13.5px;color:var(--soft);font-style:italic;margin-bottom:22px}
+.card .grow{flex:1}
+.card .btn{text-align:center}
+.card.main .btn{background:var(--bg);color:var(--brand)}
+.card.main .btn:hover{background:var(--white)}
+.note{margin-top:26px;color:#3a3936;font-size:15.5px}
+.no-prices .price{display:none}
+
+/* Lygiai */
+.levels{display:grid;grid-template-columns:repeat(3,1fr);margin-top:40px;border-top:1px solid var(--brand)}
+.levels div{padding:28px 26px 10px 0}
+.levels div+div{padding-left:26px;border-left:1px solid var(--line)}
+.levels h3{margin-bottom:10px}
+
+/* Rezultatas */
+.res{columns:2;column-gap:56px;margin-top:40px;list-style:none;counter-reset:r}
+.res li{break-inside:avoid;padding:14px 0 14px 54px;border-bottom:1px solid var(--line);position:relative;counter-increment:r}
+.res li:before{content:counter(r,decimal-leading-zero);position:absolute;left:0;top:10px;font-family:var(--head);font-weight:300;font-size:28px;color:var(--brand)}
+
+/* Ko reikia */
+.need{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:40px}
+.need > div{background:var(--white);border:1px solid var(--line);padding:28px 24px}
+.need h3{margin-bottom:10px}
+.need p{font-size:15.5px;color:#3a3936}
+
+/* Pradžia */
+.start{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin:40px 0 0;list-style:none;counter-reset:s}
+.start li{counter-increment:s;padding-top:18px;border-top:1px solid var(--brand)}
+.start li:before{content:"0" counter(s);display:block;font-family:var(--head);font-weight:200;font-size:55px;line-height:1;margin-bottom:10px;color:var(--brand)}
+.final{text-align:center;padding:110px 0}
+.final h2{font-size:clamp(44px,6.5vw,89px)}
+.final p{color:#3a3936;margin:0 auto 34px;max-width:520px}
+footer{border-top:1px solid var(--line);padding:34px 0 44px;text-align:center}
+footer img{height:60px;width:auto;margin:0 auto 12px}
+footer div{font-family:var(--head);font-size:19px;color:var(--mid);letter-spacing:.06em;text-transform:lowercase}
+
+/* ===== Animacijos ===== */
+.reveal{opacity:0;transform:translateY(28px);transition:opacity .8s ease,transform .8s cubic-bezier(.2,.7,.2,1)}
+.reveal.in{opacity:1;transform:none}
+.hero h1 .l1,.hero h1 em{display:block;opacity:0;transform:translateY(40px);animation:up .9s cubic-bezier(.2,.7,.2,1) forwards}
+.hero h1 em{animation-delay:.35s}
+@keyframes up{to{opacity:1;transform:none}}
+.hero .kick,.hero .lead,.hero .btns,.hero .stat{opacity:0;animation:up .8s ease forwards}
+.hero .kick{animation-delay:.1s}.hero .lead{animation-delay:.6s}.hero .btns{animation-delay:.8s}.hero .stat{animation-delay:1s}
+.ph{position:relative}
+.clawd{position:absolute;width:110px;left:-46px;bottom:38px;animation:bob 2.6s ease-in-out infinite;filter:drop-shadow(0 8px 10px rgba(59,36,24,.18));z-index:2}
+.clawd.small{position:static;display:block;width:84px;margin:0 auto 24px}
+@keyframes bob{0%,100%{transform:translateY(0) rotate(-3deg)}50%{transform:translateY(-12px) rotate(3deg)}}
+.bubble{position:absolute;left:30px;bottom:150px;background:var(--white);border:1px solid var(--line);font-family:var(--head);font-size:19px;padding:6px 14px;border-radius:14px;z-index:3;opacity:0;animation:pop .5s 1.6s cubic-bezier(.3,1.6,.5,1) forwards;white-space:nowrap}
+@keyframes pop{0%{opacity:0;transform:scale(.4)}100%{opacity:1;transform:scale(1)}}
+.shine{background:linear-gradient(100deg,var(--brand) 0%,var(--brand) 38%,#C9A27E 50%,var(--brand) 62%,var(--brand) 100%);background-size:250% 100%;-webkit-background-clip:text;background-clip:text;color:transparent!important;animation:shine 3.2s linear infinite}
+@keyframes shine{from{background-position:120% 0}to{background-position:-120% 0}}
+.marq{overflow:hidden;border-top:1px solid var(--line);border-bottom:1px solid var(--line);background:var(--brand);color:var(--bg);padding:14px 0}
+.marq .tr{display:flex;width:max-content;animation:mq 32s linear infinite}
+.marq span{font-family:var(--head);font-size:30px;font-weight:300;text-transform:lowercase;padding:0 26px;white-space:nowrap}
+.marq span:after{content:"//";margin-left:52px;color:var(--soft)}
+@keyframes mq{to{transform:translateX(-50%)}}
+.card{transition:transform .35s ease,box-shadow .35s ease}
+.card:hover{transform:translateY(-6px);box-shadow:0 18px 40px rgba(59,36,24,.12)}
+/* Išskirti punktai */
+.list li.hl{display:flex;gap:16px;align-items:center}
+.badge{flex:none;font-family:var(--head);font-size:17px;letter-spacing:.08em;text-transform:lowercase;padding:6px 14px;border-radius:999px;background:var(--brand);color:var(--bg);display:inline-flex;align-items:center;gap:8px}
+.bars{display:inline-flex;gap:2px;align-items:flex-end;height:14px}
+.bars i{width:3px;background:var(--bg);animation:bar .9s ease-in-out infinite}
+.bars i:nth-child(2){animation-delay:.15s}.bars i:nth-child(3){animation-delay:.3s}.bars i:nth-child(4){animation-delay:.45s}
+@keyframes bar{0%,100%{height:3px}50%{height:14px}}
+.badge.num{background:transparent;color:var(--brand);border:1px solid var(--brand);animation:glow 2.4s ease-in-out infinite}
+@keyframes glow{0%,100%{box-shadow:0 0 0 0 rgba(59,36,24,.25)}50%{box-shadow:0 0 0 8px rgba(59,36,24,0)}}
+.list li.xv{background:var(--white);border:1px solid var(--line);padding:14px 18px;margin-top:10px}
+.list li.xv img{width:88px;height:auto;flex:none}
+/* Ko reikia: kompiuteris, telefonas, laikas */
+.need .dev{background:transparent;border:0;padding:0}
+.laptop .scr{background:var(--ink);color:var(--bg);border:10px solid #2a2725;border-bottom-width:14px;border-radius:12px 12px 0 0;padding:24px 22px;min-height:230px}
+.laptop .scr h3,.phone .scr h3{color:var(--bg)}
+.laptop .scr p,.phone .scr p{color:#D9D6D0}
+.laptop .base{height:14px;background:#2a2725;border-radius:0 0 14px 14px;margin:0 -16px;position:relative}
+.laptop .base:after{content:"";position:absolute;left:50%;top:0;width:70px;height:5px;margin-left:-35px;background:#4a4542;border-radius:0 0 6px 6px}
+.phone{display:flex;justify-content:center}
+.phone .scr{width:100%;max-width:250px;background:var(--brand);color:var(--bg);border:9px solid #1d1714;border-radius:34px;padding:38px 20px 26px;position:relative}
+.phone .scr:before{content:"";position:absolute;top:10px;left:50%;width:60px;height:8px;margin-left:-30px;border-radius:8px;background:#1d1714}
+.need .tm{display:flex;flex-direction:column;justify-content:center}
+.need .big{font-family:var(--head);font-weight:200;font-size:110px;line-height:.9;color:var(--brand)}
+/* Anketa iššoka */
+.start li.pop{background:var(--brand);color:var(--bg);padding:22px 22px 26px;border-top:0;transform:rotate(-2deg)}
+.start li.pop:before{color:var(--soft)}
+.start li.pop.in{animation:stick .7s cubic-bezier(.3,1.7,.5,1) .3s both}
+@keyframes stick{0%{transform:scale(.6) rotate(-8deg);opacity:0}100%{transform:scale(1) rotate(-2deg);opacity:1}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.reveal,.hero h1 .l1,.hero h1 em,.hero .kick,.hero .lead,.hero .btns,.hero .stat,.bubble{opacity:1;transform:none}}
+
+@media (max-width:900px){
+  .clawd{width:80px;left:-14px;bottom:20px}
+  .bubble{left:40px;bottom:100px;font-size:17px}
+  .hero,.more{grid-template-columns:1fr;gap:36px}
+  .hero{padding-top:20px}
+  .hero .frame,.more .frame{max-width:420px}
+  .three,.cards,.levels,.need,.start{grid-template-columns:1fr}
+  .levels div+div{padding-left:0;border-left:0;border-top:1px solid var(--line)}
+  .res{columns:1}
+  section{padding:72px 0}
+  .logo img{height:52px}
+  .lang button{padding:4px 7px;font-size:17px}
+}
+</style>
+</head>
+<body>
+
+<div class="wrap">
+  <header class="top">
+    <a class="logo" href="#"><img src="img/logo.svg" alt="Kristina Meseguer"></a>
+    <nav class="lang" aria-label="Kalba">
+      <button data-l="lt">LT</button><button data-l="en">EN</button><button data-l="es">ES</button><button data-l="ru">RU</button>
+    </nav>
+  </header>
+
+  <!-- 1. Viršus -->
+  <div class="hero">
+    <div>
+      <div class="kick" data-i18n="h_kick">claude code · soc. tinklai · marketingas</div>
+      <h1 data-i18n="h_title"><span class="l1">ne užrašai,</span> <em>o realus rezultatas</em></h1>
+      <p class="lead" data-i18n="h_sub">Trys būdai dirbti su manimi. Viską darom pagal jūsų lygį: nuo visiško nulio iki pardavimų su Claude Code. Daug ką padarom kartu, o kur nesigauna, padarau aš.</p>
+      <div class="btns">
+        <a class="btn cta" href="#" data-i18n="cta">rašyk man žinutę</a>
+        <a class="btn ghost" href="#variantai" data-i18n="h_cta2">žiūrėti variantus</a>
+      </div>
+      <div class="stat"><b class="shine" id="cnt">200&nbsp;000+</b><span data-i18n="h_stat">sekėjų per keturias platformas, kur parodau jūsų darbus</span></div>
+    </div>
+    <div class="ph"><div class="frame"><img src="img/akis.jpg" alt="Kristina Meseguer"></div><img class="clawd" src="img/clawd.png" alt="Claude Code"><div class="bubble" data-i18n="bub">sveiki!</div></div>
+  </div>
+</div>
+
+<div class="marq" aria-hidden="true"><div class="tr" id="mq"></div></div>
+
+<!-- 2. Kodėl -->
+<section>
+  <div class="wrap">
+    <div class="kick" data-i18n="w_kick">kodėl verta</div>
+    <h2 data-i18n="w_t">kodėl <em>su manimi</em></h2>
+    <div class="three">
+      <div><div class="n">01</div><h3 data-i18n="w1_t">parodau jūsų darbus</h3><p data-i18n="w1_p">Jūsų rezultatais pasidalinu savo soc. tinkluose, kur mane seka virš 200&nbsp;000 žmonių per keturias platformas.</p></div>
+      <div><div class="n">02</div><h3 data-i18n="w2_t">realus rezultatas</h3><p data-i18n="w2_p">Ne krūva PDF ir teorijos, o konkretūs žingsniai. Ko nespėjat ar kas nesigauna, padarom kartu.</p></div>
+      <div><div class="n">03</div><h3 data-i18n="w3_t">viskas viename</h3><p data-i18n="w3_p">Claude Code, soc. tinklai, marketingas ir psichologija vienoje vietoje, kad nereikėtų bėgioti tarp kelių mokytojų.</p></div>
+    </div>
+    <div class="more">
+      <div class="frame"><img src="img/veidas.jpg" alt="Kristina Meseguer"></div>
+      <ul class="list">
+        <li data-i18n="m1"><b>Pati buvau ten.</b> Bijojau filmuotis, kelis kartus pradėjau iš naujo ir auditoriją užauginau pati.</li>
+        <li data-i18n="m2"><b>Psichologija ir koučingas.</b> Baimę filmuotis sprendžiam ne tik technika, bet ir galva.</li>
+        <li class="hl"><span class="badge">yapping <span class="bars"><i></i><i></i><i></i><i></i></span></span><span data-i18n="m3"><b>Kalbėjimas į kamerą.</b> Išmokstat kalbėti laisvai, be scenarijaus, savo balsu.</span></li>
+        <li class="hl"><span class="badge num" data-i18n="m4b">numerologija</span><span data-i18n="m4">Pagal gimimo datą sužinom, kur jūsų stiprybės ir kur dažniausiai strigat, ir planą sudedam pagal jus.</span></li>
+        <li class="hl xv"><img src="img/xv.png" alt="Xclusiv Edits"><span data-i18n="m5"><b>Montažo programa Xclusiv Edits</b> įskaičiuota mėnesio ir dviejų mėnesių programose. Atskirai ji parduodama.</span></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- 3. Trys variantai -->
+<section id="variantai">
+  <div class="wrap">
+    <div class="kick" data-i18n="p_kick">variantai</div>
+    <h2 data-i18n="p_t">trys <em>variantai</em></h2>
+    <p class="lead" data-i18n="p_sub">Nežinot, kuris jums tinka? Parašykit, ir per trumpą pokalbį pasakysiu.</p>
+    <div class="cards">
+      <div class="card">
+        <div class="tag" data-i18n="c1_tag">tik claude code</div>
+        <h3 data-i18n="c1_name">claude code įdiegimas</h3>
+        <div class="price" data-i18n="c1_price">nuo 500 €</div>
+        <div class="time" data-i18n="c1_time">1–2 dienos + 1 savaitė priežiūros</div>
+        <p class="for" data-i18n="c1_for">Verslui, kuriam Claude Code reikia darbams. Be soc. tinklų.</p>
+        <ul class="grow">
+          <li data-i18n="c1_1">Įdiegiu Claude Code ir VS Code jūsų kompiuteryje</li>
+          <li data-i18n="c1_2">Paruošiu aplanką „Apie mane“, kad Claude Code žinotų jūsų verslą</li>
+          <li data-i18n="c1_3">Prijungiu tai, ko reikia darbams: el. paštą, dokumentus</li>
+          <li data-i18n="c1_4">Trumpai pamokau, kaip juo naudotis kasdien</li>
+          <li data-i18n="c1_5">Savaitę po įdiegimo atsakau į klausimus</li>
+        </ul>
+        <a class="btn cta" href="#" data-i18n="c_cta">rašyk man</a>
+      </div>
+      <div class="card main">
+        <div class="tag" data-i18n="c2_tag">populiariausias</div>
+        <h3 data-i18n="c2_name">mėnuo su manimi</h3>
+        <div class="price">500 €</div>
+        <div class="time" data-i18n="c2_time">5 savaitės + 1 mėnuo priežiūros</div>
+        <p class="for" data-i18n="c2_for">Kas nori būti matomas: nebijoti kameros, žinoti, ką filmuoti, ir turėti savo sistemą.</p>
+        <ul>
+          <li data-i18n="c2_1"><b>1 sav.</b> Claude Code ir VS Code įdiegimas, skills, failai apie jus</li>
+          <li data-i18n="c2_2"><b>2 sav.</b> Niša ir vizualas, baimė filmuotis</li>
+          <li data-i18n="c2_3"><b>3 sav.</b> Filmavimas ir montažas</li>
+          <li data-i18n="c2_4"><b>4 sav.</b> Storytelling ir reels</li>
+          <li data-i18n="c2_5"><b>5 sav.</b> 15–30 reels scenarijų kitam mėnesiui</li>
+          <li data-i18n="c2_6"><b>+1 mėnuo priežiūros</b> dovanų</li>
+        </ul>
+        <p class="small grow" data-i18n="c2_note">Tai pavyzdys. Planas keičiasi pagal tai, ką mokat ir ko jums reikia. Viską suderinam mentorystės pradžioje.</p>
+        <a class="btn cta" href="#" data-i18n="c_cta">rašyk man</a>
+      </div>
+      <div class="card">
+        <div class="tag" data-i18n="c3_tag">daugiausia</div>
+        <h3 data-i18n="c3_name">du mėnesiai su manimi</h3>
+        <div class="price">900 €</div>
+        <div class="time" data-i18n="c3_time">9 savaitės + 1 mėnuo priežiūros</div>
+        <p class="for" data-i18n="c3_for">Kas nori automatizuoti darbus su Claude Code ir parduoti.</p>
+        <ul class="grow">
+          <li data-i18n="c3_1">Viskas, kas yra „Mėnesyje su manimi“</li>
+          <li data-i18n="c3_2"><b>Automatizacija su Claude Code:</b> ManyChat, el. laiškai, pasikartojantys darbai</li>
+          <li data-i18n="c3_3"><b>Pardavimai:</b> produktas, landing page, nemokamas PDF ir pardavimų kelias</li>
+          <li data-i18n="c3_4">Ko nespėjom per pirmą mėnesį, padarom per antrą</li>
+          <li data-i18n="c3_5"><b>+1 mėnuo priežiūros</b> dovanų</li>
+        </ul>
+        <a class="btn cta" href="#" data-i18n="c_cta">rašyk man</a>
+      </div>
+    </div>
+    <p class="note" data-i18n="p_note">Pradėjus nuo „Mėnesio su manimi“, sumokėti 500 € įskaitomi, jei norite tęsti dviejų mėnesių programoje.</p>
+  </div>
+</section>
+
+<!-- 4. Lygiai -->
+<section>
+  <div class="wrap">
+    <div class="kick" data-i18n="l_kick">nuo ko pradedam</div>
+    <h2 data-i18n="l_t">pagal <em>jūsų lygį</em></h2>
+    <div class="levels">
+      <div><h3 data-i18n="l1_t">nuo nulio</h3><p data-i18n="l1_p">Nemokat Claude Code, nesifilmuojat ir bijot kameros. Einam nuo pradžių, žingsnis po žingsnio.</p></div>
+      <div><h3 data-i18n="l2_t">jau kažką darot</h3><p data-i18n="l2_p">Dirbat su Claude Code ar filmuojatės, bet nepatinka, kaip sekasi. Planą sudedam tik iš to, ko trūksta.</p></div>
+      <div><h3 data-i18n="l3_t">pažengę</h3><p data-i18n="l3_p">Statom rimtesnius pardavimus ir automatizacijas su Claude Code.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 5. Rezultatas -->
+<section>
+  <div class="wrap">
+    <div class="kick" data-i18n="r_kick">rezultatas</div>
+    <h2 data-i18n="r_t">su kuo <em>išeinat</em></h2>
+    <ol class="res">
+      <li data-i18n="r1">Įdiegtas Claude Code, kuris žino, kas jūs esat</li>
+      <li data-i18n="r2">Aiški niša ir aprašytas bio</li>
+      <li data-i18n="r3">Savas stilius: spalvos, šriftai, tinklelis</li>
+      <li data-i18n="r4">Produktas arba paslauga ir landing page</li>
+      <li data-i18n="r5">Nemokamas PDF naujiems žmonėms pritraukti</li>
+      <li data-i18n="r6">Mokat filmuotis ir nebebijot kameros</li>
+      <li data-i18n="r7">Mokat sumontuoti video Xclusiv Edits programa</li>
+      <li data-i18n="r8">Storytelling struktūra, kabliukai (hooks) ir aiškus CTA</li>
+      <li data-i18n="r9">Reels tipai ir idėjų bankas, ką filmuoti</li>
+      <li data-i18n="r10">15–30 paruoštų reels scenarijų</li>
+    </ol>
+  </div>
+</section>
+
+<!-- 6. Ko reikia -->
+<section>
+  <div class="wrap">
+    <div class="kick" data-i18n="q_kick">prieš pradedant</div>
+    <h2 data-i18n="q_t">ko <em>reikia</em></h2>
+    <div class="need">
+      <div class="dev laptop reveal"><div class="scr"><h3 data-i18n="q1_t">kompiuteris</h3><p data-i18n="q1_p">Mac arba Windows. Viskas veikia kompiuteryje: Claude Code su jūsų failais, Xclusiv Edits programa, automatikos.</p></div><div class="base"></div></div>
+      <div class="dev phone reveal"><div class="scr"><h3 data-i18n="q2_t">tik telefonas?</h3><p data-i18n="q2_p">Irgi galima, bet galimybių mažiau. Dirbam per Claude arba ChatGPT programėlę su projektais ir montuojam telefone. Darbo su kompiuterio failais, Xclusiv Edits ir automatikų telefone nebus.</p></div></div>
+      <div class="tm reveal"><div class="big"><span id="h10">10</span> <span data-i18n="q3_u">val.</span></div><h3 data-i18n="q3_t">laikas</h3><p data-i18n="q3_p">Apie 10 valandų per savaitę. Kuo daugiau padarot, tuo daugiau išspaudžiam.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 7. Kaip pradėti -->
+<section>
+  <div class="wrap">
+    <div class="kick" data-i18n="st_kick">pradžia</div>
+    <h2 data-i18n="st_t">kaip <em>pradėti</em></h2>
+    <ol class="start">
+      <li data-i18n="st1">Parašot man žinutę Instagram.</li>
+      <li data-i18n="st2">Trumpai pasikalbam ir išsirenkam variantą.</li>
+      <li class="pop" data-i18n="st3">Užpildot anketą, ir pradedam.</li>
+    </ol>
+  </div>
+</section>
+
+<section class="final">
+  <div class="wrap">
+    <img class="clawd small" src="img/clawd.png" alt="Claude Code">
+    <h2 data-i18n="f_t">// jūsų darbai, <em>mano auditorija</em> //</h2>
+    <p data-i18n="f_p">Vietų mažai, nes su kiekvienu dirbu asmeniškai.</p>
+    <a class="btn cta" href="#" data-i18n="cta">rašyk man žinutę</a>
+  </div>
+</section>
+
+<footer>
+  <img src="img/logo.svg" alt="Kristina Meseguer">
+  <div data-i18n="foot">mentorystė ir claude code įdiegimas</div>
+</footer>
+
+<script>
+// Kainos: false = paslėpti visas kainas (žmogus klausia privačiai)
+const SHOW_PRICES = true;
+// Instagram paskyra, į kurią veda visi mygtukai
+const IG = 'kristina_meseguer';
+
+if (!SHOW_PRICES) document.body.classList.add('no-prices');
+document.querySelectorAll('.cta').forEach(a => { a.href = 'https://ig.me/m/' + IG; a.target = '_blank'; a.rel = 'noopener'; });
+
+const NB = '200 000';
+const T = {
+en: {
+ h_kick:"claude code · social media · marketing",
+ h_title:"<span class=\"l1\">not notes,</span> <em>but a real result</em>",
+ h_sub:"Three ways to work with me. Everything is built around your level: from absolute zero to selling with Claude Code. We do a lot together, and where something doesn't work out, I do it for you.",
+ cta:"message me", h_cta2:"see the options",
+ h_stat:"followers across four platforms, where I show your work",
+ w_kick:"why it's worth it", w_t:"why <em>with me</em>",
+ w1_t:"i show your work", w1_p:"I share your results on my social media, where over "+NB+" people follow me across four platforms.",
+ w2_t:"a real result", w2_p:"Not a pile of PDFs and theory, but concrete steps. Whatever you don't manage or can't get right, we do together.",
+ w3_t:"all in one", w3_p:"Claude Code, social media, marketing and psychology in one place, so you don't have to run between several teachers.",
+ m1:"<b>I've been there.</b> I was afraid to film, I started over more than once, and I grew my audience myself.",
+ m2:"<b>Psychology and coaching.</b> We solve the fear of filming not only with technique, but with mindset.",
+ m3:"<b>Speaking to camera.</b> You learn to talk freely, without a script, in your own voice.",
+ m4:"From your date of birth we find your strengths and where you usually get stuck, and build the plan around you.",
+ m5:"<b>The Xclusiv Edits video app</b> is included in the one-month and two-month programs. It is normally sold separately.",
+ p_kick:"options", p_t:"three <em>options</em>", p_sub:"Not sure which one is right for you? Message me and I'll tell you after a short chat.",
+ c1_tag:"claude code only", c1_name:"claude code setup", c1_price:"from €500", c1_time:"1–2 days + 1 week of support",
+ c1_for:"For businesses that need Claude Code for their work. No social media.",
+ c1_1:"I install Claude Code and VS Code on your computer", c1_2:"I prepare an “About me” folder so Claude Code knows your business",
+ c1_3:"I connect what your work needs: email, documents", c1_4:"A short lesson on how to use it every day",
+ c1_5:"For a week after setup I answer your questions",
+ c_cta:"message me",
+ c2_tag:"most popular", c2_name:"a month with me", c2_time:"5 weeks + 1 month of support",
+ c2_for:"For anyone who wants to be seen: stop fearing the camera, know what to film and have your own system.",
+ c2_1:"<b>Week 1.</b> Claude Code and VS Code setup, skills, files about you",
+ c2_2:"<b>Week 2.</b> Niche and visuals, fear of filming",
+ c2_3:"<b>Week 3.</b> Filming and editing",
+ c2_4:"<b>Week 4.</b> Storytelling and reels",
+ c2_5:"<b>Week 5.</b> 15–30 reel scripts for the next month",
+ c2_6:"<b>+1 month of support</b> as a gift",
+ c2_note:"This is an example. The plan changes depending on what you already know and what you need. We agree on everything at the start.",
+ c3_tag:"the most", c3_name:"two months with me", c3_time:"9 weeks + 1 month of support",
+ c3_for:"For anyone who wants to automate their work with Claude Code and sell.",
+ c3_1:"Everything in “A month with me”",
+ c3_2:"<b>Automation with Claude Code:</b> ManyChat, emails, repetitive tasks",
+ c3_3:"<b>Sales:</b> a product, a landing page, a free PDF and a sales funnel",
+ c3_4:"Whatever we don't finish in month one, we finish in month two",
+ c3_5:"<b>+1 month of support</b> as a gift",
+ p_note:"If you start with “A month with me”, the €500 you paid counts toward the two-month program if you want to continue.",
+ l_kick:"where we start", l_t:"built around <em>your level</em>",
+ l1_t:"from zero", l1_p:"You don't use Claude Code, you don't film and the camera scares you. We start from the very beginning, step by step.",
+ l2_t:"already doing something", l2_p:"You use Claude Code or you film, but you don't like how it's going. We build the plan only from what's missing.",
+ l3_t:"advanced", l3_p:"We build more serious sales and automation with Claude Code.",
+ r_kick:"the result", r_t:"what you <em>leave with</em>",
+ r1:"Claude Code installed and knowing who you are", r2:"A clear niche and a written bio", r3:"Your own style: colors, fonts, grid",
+ r4:"A product or service and a landing page", r5:"A free PDF to attract new people", r6:"You can film and no longer fear the camera",
+ r7:"You can edit video in the Xclusiv Edits app", r8:"A storytelling structure, hooks and a clear CTA",
+ r9:"Reel types and an idea bank of what to film", r10:"15–30 ready reel scripts",
+ q_kick:"before we start", q_t:"what you <em>need</em>",
+ q1_t:"a computer", q1_p:"Mac or Windows. Everything runs on the computer: Claude Code with your files, the Xclusiv Edits app, automation.",
+ q2_t:"only a phone?", q2_p:"Possible too, but with fewer options. We work in the Claude or ChatGPT app with projects and edit on the phone. Working with computer files, Xclusiv Edits and automation won't be available on a phone.",
+ q3_t:"time", q3_p:"About 10 hours a week. The more you do, the more we get out of it.",
+ st_kick:"getting started", st_t:"how to <em>start</em>",
+ st1:"Send me a message on Instagram.", st2:"We have a short chat and choose the option.", st3:"You fill in the questionnaire, and we begin.",
+ f_t:"// your work, <em>my audience</em> //", f_p:"Places are limited, because I work with everyone personally.",
+ foot:"mentorship and claude code setup",
+ title:"Mentorship and Claude Code setup · Kristina Meseguer",
+ m4b:"numerology",
+ q3_u:"hrs",
+ bub:"hi there!"
+},
+es: {
+ h_kick:"claude code · redes sociales · marketing",
+ h_title:"<span class=\"l1\">no apuntes,</span> <em>sino un resultado real</em>",
+ h_sub:"Tres formas de trabajar conmigo. Todo se adapta a tu nivel: desde cero hasta vender con Claude Code. Hacemos mucho juntos, y donde algo no sale, lo hago yo.",
+ cta:"escríbeme", h_cta2:"ver las opciones",
+ h_stat:"seguidores en cuatro plataformas, donde muestro tu trabajo",
+ w_kick:"por qué vale la pena", w_t:"por qué <em>conmigo</em>",
+ w1_t:"muestro tu trabajo", w1_p:"Comparto tus resultados en mis redes sociales, donde me siguen más de "+NB+" personas en cuatro plataformas.",
+ w2_t:"un resultado real", w2_p:"No un montón de PDF y teoría, sino pasos concretos. Lo que no te da tiempo o no te sale, lo hacemos juntos.",
+ w3_t:"todo en uno", w3_p:"Claude Code, redes sociales, marketing y psicología en un solo lugar, para que no tengas que ir de un profesor a otro.",
+ m1:"<b>Yo también pasé por ahí.</b> Me daba miedo grabarme, empecé de cero varias veces y crecí mi audiencia yo misma.",
+ m2:"<b>Psicología y coaching.</b> El miedo a grabarte lo trabajamos no solo con técnica, también con la mente.",
+ m3:"<b>Hablar a cámara.</b> Aprendes a hablar con soltura, sin guion, con tu propia voz.",
+ m4:"Con tu fecha de nacimiento vemos tus fortalezas y dónde sueles atascarte, y armamos el plan a tu medida.",
+ m5:"<b>La app de edición Xclusiv Edits</b> está incluida en los programas de uno y dos meses. Por separado se vende aparte.",
+ p_kick:"opciones", p_t:"tres <em>opciones</em>", p_sub:"¿No sabes cuál es para ti? Escríbeme y te lo digo tras una charla corta.",
+ c1_tag:"solo claude code", c1_name:"instalación de claude code", c1_price:"desde 500 €", c1_time:"1–2 días + 1 semana de acompañamiento",
+ c1_for:"Para negocios que necesitan Claude Code para su trabajo. Sin redes sociales.",
+ c1_1:"Instalo Claude Code y VS Code en tu ordenador", c1_2:"Preparo una carpeta “Sobre mí” para que Claude Code conozca tu negocio",
+ c1_3:"Conecto lo que tu trabajo necesita: correo, documentos", c1_4:"Una clase corta de cómo usarlo cada día",
+ c1_5:"Durante una semana después de la instalación respondo tus dudas",
+ c_cta:"escríbeme",
+ c2_tag:"el más elegido", c2_name:"un mes conmigo", c2_time:"5 semanas + 1 mes de acompañamiento",
+ c2_for:"Para quien quiere ser visible: perder el miedo a la cámara, saber qué grabar y tener su propio sistema.",
+ c2_1:"<b>Semana 1.</b> Instalación de Claude Code y VS Code, skills, archivos sobre ti",
+ c2_2:"<b>Semana 2.</b> Nicho y estética, miedo a grabarte",
+ c2_3:"<b>Semana 3.</b> Grabación y edición",
+ c2_4:"<b>Semana 4.</b> Storytelling y reels",
+ c2_5:"<b>Semana 5.</b> 15–30 guiones de reels para el mes siguiente",
+ c2_6:"<b>+1 mes de acompañamiento</b> de regalo",
+ c2_note:"Es un ejemplo. El plan cambia según lo que ya sabes y lo que necesitas. Lo acordamos todo al empezar.",
+ c3_tag:"el más completo", c3_name:"dos meses conmigo", c3_time:"9 semanas + 1 mes de acompañamiento",
+ c3_for:"Para quien quiere automatizar su trabajo con Claude Code y vender.",
+ c3_1:"Todo lo de “Un mes conmigo”",
+ c3_2:"<b>Automatización con Claude Code:</b> ManyChat, emails, tareas repetitivas",
+ c3_3:"<b>Ventas:</b> un producto, una landing page, un PDF gratuito y un embudo de ventas",
+ c3_4:"Lo que no terminamos el primer mes, lo hacemos el segundo",
+ c3_5:"<b>+1 mes de acompañamiento</b> de regalo",
+ p_note:"Si empiezas con “Un mes conmigo”, los 500 € pagados se descuentan si quieres seguir con el programa de dos meses.",
+ l_kick:"por dónde empezamos", l_t:"según <em>tu nivel</em>",
+ l1_t:"desde cero", l1_p:"No usas Claude Code, no te grabas y la cámara te da miedo. Empezamos desde el principio, paso a paso.",
+ l2_t:"ya haces algo", l2_p:"Usas Claude Code o te grabas, pero no te gusta cómo va. Armamos el plan solo con lo que falta.",
+ l3_t:"avanzado", l3_p:"Construimos ventas y automatizaciones más serias con Claude Code.",
+ r_kick:"el resultado", r_t:"con qué <em>te vas</em>",
+ r1:"Claude Code instalado y sabiendo quién eres", r2:"Un nicho claro y una bio escrita", r3:"Tu propio estilo: colores, tipografías, cuadrícula",
+ r4:"Un producto o servicio y una landing page", r5:"Un PDF gratuito para atraer gente nueva", r6:"Sabes grabarte y ya no temes a la cámara",
+ r7:"Sabes editar vídeo en la app Xclusiv Edits", r8:"Una estructura de storytelling, ganchos (hooks) y un CTA claro",
+ r9:"Tipos de reels y un banco de ideas de qué grabar", r10:"15–30 guiones de reels listos",
+ q_kick:"antes de empezar", q_t:"qué <em>necesitas</em>",
+ q1_t:"un ordenador", q1_p:"Mac o Windows. Todo funciona en el ordenador: Claude Code con tus archivos, la app Xclusiv Edits, la automatización.",
+ q2_t:"¿solo el móvil?", q2_p:"También se puede, pero con menos opciones. Trabajamos en la app de Claude o ChatGPT con proyectos y editamos en el móvil. En el móvil no habrá trabajo con archivos del ordenador, Xclusiv Edits ni automatización.",
+ q3_t:"tiempo", q3_p:"Unas 10 horas por semana. Cuanto más hagas, más sacamos.",
+ st_kick:"empezar", st_t:"cómo <em>empezar</em>",
+ st1:"Me escribes un mensaje en Instagram.", st2:"Hablamos un momento y elegimos la opción.", st3:"Rellenas el cuestionario y empezamos.",
+ f_t:"// tu trabajo, <em>mi audiencia</em> //", f_p:"Hay pocas plazas, porque trabajo con cada persona de forma personal.",
+ foot:"mentoría e instalación de claude code",
+ title:"Mentoría e instalación de Claude Code · Kristina Meseguer",
+ m4b:"numerología",
+ q3_u:"h",
+ bub:"¡hola!"
+},
+ru: {
+ h_kick:"claude code · соцсети · маркетинг",
+ h_title:"<span class=\"l1\">не конспекты,</span> <em>а реальный результат</em>",
+ h_sub:"Три способа работать со мной. Всё строим под ваш уровень: от полного нуля до продаж с Claude Code. Многое делаем вместе, а там, где не получается, делаю я.",
+ cta:"напишите мне", h_cta2:"посмотреть варианты",
+ h_stat:"подписчиков на четырёх платформах, где я показываю вашу работу",
+ w_kick:"почему это стоит того", w_t:"почему <em>со мной</em>",
+ w1_t:"показываю вашу работу", w1_p:"Делюсь вашими результатами в своих соцсетях, где на меня подписаны более "+NB+" человек на четырёх платформах.",
+ w2_t:"реальный результат", w2_p:"Не куча PDF и теории, а конкретные шаги. Что не успеваете или не получается, делаем вместе.",
+ w3_t:"всё в одном", w3_p:"Claude Code, соцсети, маркетинг и психология в одном месте, чтобы не бегать между несколькими учителями.",
+ m1:"<b>Я сама через это прошла.</b> Боялась снимать себя, несколько раз начинала с нуля и вырастила аудиторию сама.",
+ m2:"<b>Психология и коучинг.</b> Страх камеры решаем не только техникой, но и головой.",
+ m3:"<b>Речь на камеру.</b> Учитесь говорить свободно, без сценария, своим голосом.",
+ m4:"По дате рождения узнаём ваши сильные стороны и где вы чаще всего застреваете, и строим план под вас.",
+ m5:"<b>Программа для монтажа Xclusiv Edits</b> входит в программы на один и два месяца. Отдельно она продаётся за деньги.",
+ p_kick:"варианты", p_t:"три <em>варианта</em>", p_sub:"Не знаете, какой подходит вам? Напишите, и после короткого разговора я подскажу.",
+ c1_tag:"только claude code", c1_name:"установка claude code", c1_price:"от 500 €", c1_time:"1–2 дня + 1 неделя сопровождения",
+ c1_for:"Для бизнеса, которому Claude Code нужен для работы. Без соцсетей.",
+ c1_1:"Устанавливаю Claude Code и VS Code на ваш компьютер", c1_2:"Готовлю папку «Обо мне», чтобы Claude Code знал ваш бизнес",
+ c1_3:"Подключаю то, что нужно для работы: почту, документы", c1_4:"Короткое обучение, как пользоваться им каждый день",
+ c1_5:"Неделю после установки отвечаю на вопросы",
+ c_cta:"напишите мне",
+ c2_tag:"самый популярный", c2_name:"месяц со мной", c2_time:"5 недель + 1 месяц сопровождения",
+ c2_for:"Для тех, кто хочет быть видимым: не бояться камеры, знать, что снимать, и иметь свою систему.",
+ c2_1:"<b>1 неделя.</b> Установка Claude Code и VS Code, навыки (skills), файлы о вас",
+ c2_2:"<b>2 неделя.</b> Ниша и визуал, страх камеры",
+ c2_3:"<b>3 неделя.</b> Съёмка и монтаж",
+ c2_4:"<b>4 неделя.</b> Сторителлинг и рилс",
+ c2_5:"<b>5 неделя.</b> 15–30 сценариев рилс на следующий месяц",
+ c2_6:"<b>+1 месяц сопровождения</b> в подарок",
+ c2_note:"Это пример. План меняется в зависимости от того, что вы уже умеете и что вам нужно. Всё согласуем в начале менторства.",
+ c3_tag:"максимум", c3_name:"два месяца со мной", c3_time:"9 недель + 1 месяц сопровождения",
+ c3_for:"Для тех, кто хочет автоматизировать работу с Claude Code и продавать.",
+ c3_1:"Всё, что входит в «Месяц со мной»",
+ c3_2:"<b>Автоматизация с Claude Code:</b> ManyChat, письма, повторяющиеся задачи",
+ c3_3:"<b>Продажи:</b> продукт, лендинг, бесплатный PDF и воронка продаж",
+ c3_4:"Что не успели за первый месяц, доделываем во второй",
+ c3_5:"<b>+1 месяц сопровождения</b> в подарок",
+ p_note:"Если начнёте с «Месяца со мной», оплаченные 500 € засчитываются, если захотите продолжить в программе на два месяца.",
+ l_kick:"с чего начинаем", l_t:"под <em>ваш уровень</em>",
+ l1_t:"с нуля", l1_p:"Вы не пользуетесь Claude Code, не снимаете себя и боитесь камеры. Начинаем с самого начала, шаг за шагом.",
+ l2_t:"уже что-то делаете", l2_p:"Работаете с Claude Code или снимаете, но не нравится, как получается. Собираем план только из того, чего не хватает.",
+ l3_t:"продвинутые", l3_p:"Строим более серьёзные продажи и автоматизацию с Claude Code.",
+ r_kick:"результат", r_t:"с чем вы <em>уходите</em>",
+ r1:"Установленный Claude Code, который знает, кто вы", r2:"Понятная ниша и написанное био", r3:"Свой стиль: цвета, шрифты, сетка",
+ r4:"Продукт или услуга и лендинг", r5:"Бесплатный PDF для привлечения новых людей", r6:"Вы умеете сниматься и больше не боитесь камеры",
+ r7:"Вы умеете монтировать видео в программе Xclusiv Edits", r8:"Структура сторителлинга, хуки и понятный CTA",
+ r9:"Типы рилс и банк идей, что снимать", r10:"15–30 готовых сценариев рилс",
+ q_kick:"перед стартом", q_t:"что <em>нужно</em>",
+ q1_t:"компьютер", q1_p:"Mac или Windows. Всё работает на компьютере: Claude Code с вашими файлами, программа Xclusiv Edits, автоматизация.",
+ q2_t:"только телефон?", q2_p:"Тоже можно, но возможностей меньше. Работаем в приложении Claude или ChatGPT с проектами и монтируем в телефоне. Работы с файлами компьютера, Xclusiv Edits и автоматизации в телефоне не будет.",
+ q3_t:"время", q3_p:"Около 10 часов в неделю. Чем больше делаете, тем больше выжимаем.",
+ st_kick:"старт", st_t:"как <em>начать</em>",
+ st1:"Напишите мне в Instagram.", st2:"Коротко созваниваемся и выбираем вариант.", st3:"Заполняете анкету, и начинаем.",
+ f_t:"// ваша работа, <em>моя аудитория</em> //", f_p:"Мест мало, потому что с каждым я работаю лично.",
+ foot:"менторство и установка claude code",
+ title:"Менторство и установка Claude Code · Kristina Meseguer",
+ m4b:"нумерология",
+ q3_u:"ч",
+ bub:"привет!"
+}
+};
+
+// Lietuviški tekstai paimami iš paties puslapio
+T.lt = {};
+document.querySelectorAll('[data-i18n]').forEach(el => { T.lt[el.dataset.i18n] = el.innerHTML; });
+T.lt.title = document.title;
+
+function setLang(l){
+  if (!T[l]) l = 'lt';
+  const d = T[l];
+  document.querySelectorAll('[data-i18n]').forEach(el => {
+    const v = d[el.dataset.i18n];
+    if (v !== undefined) el.innerHTML = v;
+    else console.warn('trūksta vertimo', l, el.dataset.i18n);
+  });
+  document.title = d.title || T.lt.title;
+  document.documentElement.lang = l;
+  document.querySelectorAll('.lang button').forEach(b => b.classList.toggle('on', b.dataset.l === l));
+  if (window.mqReady) fillMarq(l);
+  const u = new URL(location.href); u.searchParams.set('lang', l); history.replaceState(null, '', u);
+}
+document.querySelectorAll('.lang button').forEach(b => b.addEventListener('click', () => setLang(b.dataset.l)));
+const q = new URLSearchParams(location.search).get('lang');
+const nav = (navigator.language || 'lt').slice(0,2);
+setLang(q || (T[nav] ? nav : 'lt'));
+// Bėganti juosta su temomis
+const MQ={lt:["claude code","reels","storytelling","yapping","numerologija","montažas","psichologija","marketingas","xclusiv edits"],
+ en:["claude code","reels","storytelling","yapping","numerology","editing","psychology","marketing","xclusiv edits"],
+ es:["claude code","reels","storytelling","yapping","numerología","edición","psicología","marketing","xclusiv edits"],
+ ru:["claude code","рилс","сторителлинг","yapping","нумерология","монтаж","психология","маркетинг","xclusiv edits"]};
+window.mqReady=true;
+function fillMarq(l){const w=(MQ[l]||MQ.lt);const h=w.concat(w).map(x=>'<span>'+x+'</span>').join('');document.getElementById('mq').innerHTML=h+h;}
+
+fillMarq(document.documentElement.lang);
+
+// Atsiradimas slenkant
+const calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+document.querySelectorAll('section h2, section .kick, .three > div, .card, .levels > div, .res li, .start li, .list li, .more .frame, .note, .lead').forEach((el,i)=>{ if(!el.closest('.hero')) el.classList.add('reveal'); });
+const io=new IntersectionObserver(es=>es.forEach(e=>{ if(e.isIntersecting){ const sib=[...e.target.parentElement.children].indexOf(e.target); e.target.style.transitionDelay=(Math.min(sib,6)*90)+'ms'; e.target.classList.add('in'); if(e.target.id==='h10'||e.target.querySelector&&e.target.querySelector('#h10')) count(document.getElementById('h10'),10,''); io.unobserve(e.target);} }),{threshold:.15});
+document.querySelectorAll('.reveal, .start li.pop').forEach(el=>io.observe(el));
+
+// Skaičiai bėga iki tikslo
+function count(el,to,suf){ if(!el||calm){return;} const t0=performance.now(),d=1600; (function f(t){const k=Math.min(1,(t-t0)/d),v=Math.round(to*(1-Math.pow(1-k,3))); el.textContent=(to>999? v.toLocaleString('lt-LT').replace(/\s/g,'\u00A0'):v)+suf; if(k<1) requestAnimationFrame(f);})(t0); }
+setTimeout(()=>count(document.getElementById('cnt'),200000,'+'),1000);
+// Atsarga: jei animacija nesuveikė, galutinis skaičius vis tiek parodomas
+setTimeout(()=>{document.getElementById('cnt').textContent='200\u00A0000+'; const h=document.getElementById('h10'); if(h) h.textContent='10';},3200);
+
+</script>
+</body>
+</html>
