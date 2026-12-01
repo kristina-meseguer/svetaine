@@ -783,7 +783,7 @@ h1, h2, h3 {
 
 @media (min-width: 900px) {
   .juosta { padding-top: 64px; }
-  .savaites { grid-template-columns: repeat(9, 1fr); gap: 0 10px; }
+  .savaites { grid-template-columns: repeat(5, 1fr); gap: 0 10px; }
   .savaite { padding-top: 26px; text-align: center; align-items: center; }
   /* žymė ant linijos ir punktyrinė jungtis iki kitos savaitės */
   .savaite::before {

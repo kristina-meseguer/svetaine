@@ -11,7 +11,7 @@ const PROFESIJOS = [
       "Parašo atsakymus į klausimus, kurie kartojasi kasdien („kiek kainuoja?“, „ar skauda?“). Juos įklijuoji tu.",
       "Sumontuoja tavo reels, sugalvoja idėjų ir parašo tekstus po įrašais.",
     ],
-    savaites: "3 sav. montažas, 4 sav. tavo produktas ar PDF, 6-9 sav. filmavimas, stories ir pardavimai.",
+    savaites: "3 sav. filmavimas ir montažas, 4 sav. storytelling ir reels, 5 sav. scenarijai kitam mėnesiui.",
   },
   {
     pavadinimas: "Koučeriams ir konsultantams",
@@ -21,7 +21,7 @@ const PROFESIJOS = [
       "Iš tavo užrašų po sesijos parašo santrauką ir namų darbus klientui.",
       "Parašo produkto aprašymą ir paprastą puslapį, kur jį pristatai.",
     ],
-    savaites: "4 sav. produktas: aprašas, PDF gidas ir puslapis, 8 sav. pasiūlymas ir kaina.",
+    savaites: "2 sav. niša ir bio, 4 sav. storytelling ir reels. Produktas, PDF ir puslapis: du mėnesiai su manimi.",
   },
   {
     pavadinimas: "Teisininkams ir buhalteriams",
@@ -31,7 +31,7 @@ const PROFESIJOS = [
       "Paruošia kliento anketą ir atmintinę, ką atsinešti į konsultaciją.",
       "Perskaito paštą ir paruošia atsakymų juodraščius. Siunti tu.",
     ],
-    savaites: "2 sav. pašto jungtis, 4 sav. tavo paslaugos aprašas ir puslapis.",
+    savaites: "1 sav. Claude Code ir pirmi skills. Pašto jungtis ir puslapis: Claude Code įdiegimas arba du mėnesiai su manimi.",
   },
   {
     pavadinimas: "NT agentams",
@@ -42,7 +42,7 @@ const PROFESIJOS = [
       "Iš kelių skelbimų padaro palyginimo lentelę klientui PDF formatu.",
       "Parašo įrašus ir sumontuoja video apie objektus.",
     ],
-    savaites: "3 sav. montažas ir karuselės, 6-9 sav. turinys ir pardavimai.",
+    savaites: "3 sav. filmavimas ir montažas, 5 sav. scenarijai kitam mėnesiui. Pardavimai: du mėnesiai su manimi.",
   },
   {
     pavadinimas: "Mokytojams ir treneriams",
@@ -52,7 +52,7 @@ const PROFESIJOS = [
       "Treneriams: pagal tavo šabloną padaro asmeninius planus PDF kiekvienam klientui.",
       "Fotografams: pervadina šimtus failų pagal datą ir klientą ir sudeda juos į aplankus.",
     ],
-    savaites: "1 sav. diegimas ir pirmi skilai, 4 sav. PDF ir puslapis, 6-9 sav. turinys.",
+    savaites: "1 sav. diegimas ir pirmi skills, 4 sav. storytelling ir reels. PDF ir puslapis: du mėnesiai su manimi.",
   },
   {
     pavadinimas: "Turinio kūrėjams",
@@ -63,7 +63,7 @@ const PROFESIJOS = [
       "Perskaito tavo Instagram statistiką ir pasako, kas veikė.",
       "Kiekvieną rytą paruošia ataskaitą: skaičius ir žinučių juodraščius.",
     ],
-    savaites: "2 sav. Instagram ir pašto jungtys, 3 sav. montažas, 5 sav. rytinė ataskaita, 7 sav. reels ir stories.",
+    savaites: "1 sav. Claude Code ir skills, 3 sav. filmavimas ir montažas, 4 sav. reels, 5 sav. 15–30 scenarijų.",
   },
   {
     pavadinimas: "Pirmam produktui",
@@ -73,7 +73,7 @@ const PROFESIJOS = [
       "Antrą mėnesį mokaisi filmuotis po 15 sekundžių per dieną, kurti stories ir reels.",
       "Sudėlioji pasiūlymą, kainą ir paprastą kelią nuo įrašo iki žinutės.",
     ],
-    savaites: "4 sav. produktas, 6 sav. kamera, 8 sav. pasiūlymas, 9 sav. pirmas paleidimas.",
+    savaites: "2 sav. niša, 3 sav. kamera. Produktas, pasiūlymas ir pirmas paleidimas: du mėnesiai su manimi.",
   },
 ];
 

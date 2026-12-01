@@ -19,7 +19,7 @@ const KLAUSIMAI = [
     ],
   },
   {
-    tekstas: "Ar 9 savaites gali skirti apie valandą per dieną?",
+    tekstas: "Ar gali skirti apie 10 valandų per savaitę?",
     atsakymai: [
       { tekstas: "Taip", balai: 2 },
       { tekstas: "Ne kasdien, bet dažnai", balai: 1 },
@@ -47,10 +47,10 @@ const KLAUSIMAI = [
 ];
 
 const PRADZIA = {
-  A: "montažas ir reels (3 ir 7 savaitės)",
-  B: "atmintinės, kainoraščiai ir pasiūlymai PDF formatu (4 savaitė)",
-  C: "tavo produktas, kaina ir paleidimas (4, 8 ir 9 savaitės)",
-  D: "pašto jungtis ir rytinė ataskaita (2 ir 5 savaitės)",
+  A: "filmavimas, montažas ir reels (3 ir 4 savaitės)",
+  B: "Claude Code darbams: atmintinės, kainoraščiai ir pasiūlymai PDF formatu",
+  C: "tavo produktas, kaina ir paleidimas (du mėnesiai su manimi)",
+  D: "Claude Code įdiegimas, pašto jungtis ir kasdieniai darbai",
 };
 
 const REZULTATAI = {

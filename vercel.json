@@ -1,6 +1,11 @@
 {
   "redirects": [
     {
+      "source": "/mentoryste/planas.pdf",
+      "destination": "/programos/",
+      "permanent": false
+    },
+    {
       "source": "/mentorship",
       "destination": "/programos/",
       "permanent": false
