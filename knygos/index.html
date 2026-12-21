@@ -5,8 +5,8 @@
   <!-- 2026-12-20 KNYGOS: ManyChat DM -> šis puslapis -> el. paštas -> /api/knygos (MailerLite grupė KNYGOS) -> Amazon Kindle nuoroda -->
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="robots" content="noindex">
-  <title>Keturios knygutės vaikams nemokamai | Kristina Meseguer</title>
-  <meta name="description" content="Keturios nuotykių ir užduočių knygutės vaikams, Kindle versija nemokamai iki gruodžio 23 d.">
+  <title>Dvi knygutės vaikams nemokamai | Kristina Meseguer</title>
+  <meta name="description" content="Dvi kalėdinės nuotykių knygutės vaikams, Kindle versija nemokamai iki gruodžio 23 d.">
   <meta name="theme-color" content="#F3F1EC">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -43,15 +43,16 @@
     .klaida { color: #9B3B2A; font-size: 15px; min-height: 1em; }
     .smulkiai { font-size: 14px; color: var(--mid); margin-top: 16px; border-top: 1px solid var(--line); padding-top: 14px; }
     #gauta { display: none; }
+    .knygos { display: flex; flex-direction: column; gap: 12px; }
   </style>
 </head>
 <body>
 <main>
   <section id="forma-blokas">
     <div class="zenklas">// nemokamai iki 12-23 //</div>
-    <h1>Keturios knygutės vaikams</h1>
-    <div class="serif">nuotykiai, užduotys ir viena didelė misija</div>
-    <p>Gary jas sukūrė savo vaikams: istorijos, galvosūkiai, labirintai ir žodžių paieška. Įrašykite el. paštą ir iškart gausite nuorodą, kur Kindle versiją parsisiųsti nemokamai.</p>
+    <h1>Dvi knygutės vaikams</h1>
+    <div class="serif">kalėdiniai nuotykiai ir viena didelė misija</div>
+    <p>Gary jas sukūrė savo vaikams, tai kalėdinės nuotykių istorijos angliškai. Įrašykite el. paštą ir iškart gausite nuorodas, kur Kindle versiją parsisiųsti nemokamai.</p>
     <form id="forma" novalidate>
       <input type="email" name="email" placeholder="Jūsų el. paštas" autocomplete="email" required>
       <input class="paslepta" type="text" name="svetaine" tabindex="-1" autocomplete="off" aria-hidden="true">
@@ -65,8 +66,12 @@
     <div class="zenklas">// ačiū //</div>
     <h1>Knygutės jūsų</h1>
     <div class="serif">gero skaitymo per šventes</div>
-    <p>Spauskite mygtuką, atsidarys Amazon. Kindle versija kainuoja 0 € iki gruodžio 23 d.</p>
-    <a class="mygtukas" id="amazon" href="https://www.amazon.de/-/en/dp/B0HW9ZPBH7?binding=kindle_edition" target="_blank" rel="noopener">Parsisiųsti knygutes</a>
+    <p>Kiekviena knygutė atsidaro atskirai Amazon. Ten spauskite „Buy now“, Kindle versija kainuoja 0 € iki gruodžio 23 d.</p>
+    <div class="knygos">
+      <a class="mygtukas" id="amazon1" href="https://www.amazon.de/-/en/dp/B0HWFD8LCC" target="_blank" rel="noopener">1 knygutė</a>
+      <a class="mygtukas" id="amazon2" href="https://www.amazon.de/-/en/dp/B0HWL7BZLL" target="_blank" rel="noopener">2 knygutė</a>
+    </div>
+    <div class="smulkiai">Jei Amazon rodo klaidą, spauskite ••• viršuje dešinėje ir pasirinkite „Atidaryti naršyklėje“, tada spauskite mygtuką dar kartą.</div>
   </section>
 </main>
 <script>
