@@ -147,6 +147,16 @@
       "source": "/edits/(.*)",
       "destination": "https://www.xclusiv.studio/",
       "permanent": false
+    },
+    {
+      "source": "/waitlist",
+      "destination": "/planner/",
+      "permanent": false
+    },
+    {
+      "source": "/waitlist/",
+      "destination": "/planner/",
+      "permanent": false
     }
   ],
   "headers": [

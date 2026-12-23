@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="lt">
+<head>
+  <meta charset="utf-8">
+  <!-- 2026-12-23 Year Code 2027 laukiančiųjų sąrašas LT + EN: forma -> /api/planner -> MailerLite grupė LT arba EN -->
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Year Code 2027 | Kristina Meseguer</title>
+  <meta name="description" content="Year Code 2027: planner by your birth date. Join the waitlist.">
+  <meta name="theme-color" content="#F3F1EC">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Sofia+Sans+Extra+Condensed:wght@300;400;500&family=Noto+Serif+Display:ital,wght@1,300;1,400&family=Inter:wght@400;500&display=swap" rel="stylesheet">
+<style>
+    /* Naujas stilius (brand-book/2027-dasa/brand-book-v4.html) */
+    :root { --bg:#F3F1EC; --ink:#111111; --line:#D9D6D0; --mid:#8C8A86; --white:#FFFFFF; }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { -webkit-text-size-adjust: 100%; }
+    body {
+      background: var(--bg); color: var(--ink);
+      font: 400 18px/1.6 "Inter", system-ui, sans-serif;
+      min-height: 100svh; display: flex; align-items: center; justify-content: center;
+      padding: 32px 22px;
+    }
+    main { width: 100%; max-width: 460px; }
+    .zenklas { font-family: "Sofia Sans Extra Condensed", sans-serif; letter-spacing: 3px; color: var(--mid); font-size: 16px; text-transform: uppercase; }
+    h1 { font-family: "Sofia Sans Extra Condensed", sans-serif; font-weight: 400; font-size: 58px; line-height: .95; text-transform: uppercase; margin: 10px 0 6px; }
+    .serif { font-family: "Noto Serif Display", serif; font-style: italic; font-weight: 300; font-size: 30px; line-height: 1.15; margin-bottom: 20px; }
+    p { color: #3A3936; margin-bottom: 22px; }
+    form { display: flex; flex-direction: column; gap: 12px; }
+    input[type=email] {
+      font: inherit; padding: 16px 18px; border-radius: 0;
+      border: 1px solid var(--ink); background: var(--white); color: var(--ink);
+    }
+    input[type=email]::placeholder { color: var(--mid); }
+    button, .mygtukas {
+      font-family: "Sofia Sans Extra Condensed", sans-serif; font-weight: 500; font-size: 26px; letter-spacing: 2px; text-transform: uppercase;
+      padding: 14px 18px; border-radius: 0; border: 0; cursor: pointer;
+      background: var(--ink); color: var(--white); text-align: center; text-decoration: none; display: block;
+    }
+    button[disabled] { opacity: .6; cursor: default; }
+    .paslepta { position: absolute; left: -9999px; }
+    .klaida { color: #9B3B2A; font-size: 15px; min-height: 1em; }
+    .smulkiai { font-size: 14px; color: var(--mid); margin-top: 16px; border-top: 1px solid var(--line); padding-top: 14px; }
+    #gauta { display: none; }
+    .kalba { position: fixed; top: 16px; right: 18px; font-family: "Sofia Sans Extra Condensed", sans-serif; letter-spacing: 2px; font-size: 18px; }
+    .kalba a { color: var(--mid); text-decoration: none; padding: 4px; }
+    .kalba a.aktyvi { color: var(--ink); border-bottom: 1px solid var(--ink); }
+    .knygos { display: flex; flex-direction: column; gap: 12px; }
+    .tesinys { margin-top: 34px; padding-top: 22px; border-top: 1px solid var(--ink); }
+    h2 { font-family: "Sofia Sans Extra Condensed", sans-serif; font-weight: 400; font-size: 40px; line-height: 1; text-transform: uppercase; margin: 8px 0 12px; }
+    .mygtukas.antrinis { background: transparent; color: var(--ink); border: 1px solid var(--ink); }
+  </style>
+</head>
+<body>
+<div class="kalba"><a href="?lang=lt" data-l="lt">LT</a> <a href="?lang=en" data-l="en">EN</a></div>
+<main>
+  <section id="forma-blokas">
+    <div class="zenklas" data-t="zenklas"></div>
+    <h1>Year Code 2027</h1>
+    <div class="serif" data-t="serif"></div>
+    <p data-t="tekstas"></p>
+    <form id="forma" novalidate>
+      <input type="email" name="email" autocomplete="email" required>
+      <input class="paslepta" type="text" name="svetaine" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <button type="submit" data-t="mygtukas"></button>
+      <div class="klaida" id="klaida"></div>
+    </form>
+    <div class="smulkiai" data-t="smulkiai"></div>
+  </section>
+  <section id="gauta">
+    <div class="zenklas" data-t="aciu"></div>
+    <h1 data-t="gautaH"></h1>
+    <div class="serif" data-t="gautaSerif"></div>
+    <p data-t="gautaTekstas"></p>
+  </section>
+</main>
+<script>
+  const T = {
+    lt: {
+      zenklas: "// laukiančiųjų sąrašas //",
+      serif: "planuoklis pagal jūsų gimimo datą",
+      tekstas: "Sukūriau 2027 metų planuoklį pagal numerologiją. Jame jūsų asmeniniai metai, kiekvienas mėnuo ir dienos, kurios bus jūsų pusėje. Dabar jį baigiu, tai palikite el. paštą ir jūs gausite jį pirmi, kai tik bus paruoštas.",
+      vieta: "Jūsų el. paštas",
+      mygtukas: "Įrašykite mane",
+      siunciu: "Siunčiu…",
+      smulkiai: "El. paštą naudosiu tik savo laiškams, atsisakyti galėsite bet kada.",
+      blogas: "Patikrinkite el. pašto adresą.",
+      klaida: "Nepavyko, pabandykite dar kartą po minutės.",
+      aciu: "// ačiū //",
+      gautaH: "Jūs sąraše",
+      gautaSerif: "laišką gausite pirmi",
+      gautaTekstas: "Kai planuoklis bus paruoštas, atsiųsiu jį į jūsų el. paštą. Jei laiško nerasite, pažiūrėkite ir į Reklamų ar Šlamšto aplanką."
+    },
+    en: {
+      zenklas: "// waitlist //",
+      serif: "a planner built on your birth date",
+      tekstas: "I made a 2027 planner based on numerology. It shows your personal year, every month and the days that will be on your side. I'm finishing it now, so leave your email and you'll be the first to get it when it's ready.",
+      vieta: "Your email",
+      mygtukas: "Join the waitlist",
+      siunciu: "Sending…",
+      smulkiai: "I'll only use your email for my own letters. You can unsubscribe any time.",
+      blogas: "Please check your email address.",
+      klaida: "Something went wrong, please try again in a minute.",
+      aciu: "// thank you //",
+      gautaH: "You're on the list",
+      gautaSerif: "you'll hear from me first",
+      gautaTekstas: "As soon as the planner is ready, I'll send it to your inbox. If you can't find my email, check your Promotions or Spam folder."
+    }
+  };
+  const q = new URLSearchParams(location.search);
+  let lang = (q.get("lang") || "").toLowerCase();
+  if (lang !== "lt" && lang !== "en") lang = (navigator.language || "").toLowerCase().startsWith("lt") ? "lt" : "en";
+  const t = T[lang];
+  document.documentElement.lang = lang;
+  document.querySelectorAll("[data-t]").forEach(el => el.textContent = t[el.dataset.t]);
+  document.querySelectorAll(".kalba a").forEach(a => {
+    if (a.dataset.l === lang) a.classList.add("aktyvi");
+    const u = new URLSearchParams(location.search); u.set("lang", a.dataset.l); a.href = "?" + u.toString();
+  });
+  const forma = document.getElementById("forma");
+  forma.email.placeholder = t.vieta;
+  const klaida = document.getElementById("klaida");
+  const pradzia = Date.now();
+  const is = (q.get("is") || "bio").replace(/[^a-z0-9-]/gi, "").slice(0, 30);
+
+  forma.addEventListener("submit", async (e) => {
+    e.preventDefault();
+    const pastas = forma.email.value.trim();
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(pastas)) { klaida.textContent = t.blogas; return; }
+    klaida.textContent = "";
+    const mygtukas = forma.querySelector("button");
+    mygtukas.disabled = true; mygtukas.textContent = t.siunciu;
+    let ok = false;
+    try {
+      const r = await fetch("/api/planner", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ email: pastas, lang, saltinis: "planner-" + lang + "-" + is, laikas: Date.now() - pradzia, svetaine: forma.svetaine.value })
+      });
+      if (r.status === 400) { klaida.textContent = t.blogas; }
+      else if (r.ok) { ok = true; }
+      else { klaida.textContent = t.klaida; }
+    } catch (err) { klaida.textContent = t.klaida; }
+    if (!ok) { mygtukas.disabled = false; mygtukas.textContent = t.mygtukas; return; }
+    document.getElementById("forma-blokas").style.display = "none";
+    document.getElementById("gauta").style.display = "block";
+  });
+</script>
+</body>
+</html>
