@@ -2,109 +2,239 @@
 <html lang="lt">
 <head>
   <meta charset="utf-8">
-  <!-- 2026-12-23 Year Code 2027 laukiančiųjų sąrašas LT + EN: forma -> /api/planner -> MailerLite grupė LT arba EN -->
+  <!-- 2026-12-24 v2 Year Code 2027 laukiančiųjų sąrašas LT + EN, planuoklio spalvos (akva + rožinė). Forma -> /api/planner -> MailerLite grupė LT arba EN. v1: archyvas/planner-waitlist-pries-v2-2026-12-24.html -->
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Year Code 2027 | Kristina Meseguer</title>
-  <meta name="description" content="Year Code 2027: planner by your birth date. Join the waitlist.">
-  <meta name="theme-color" content="#F3F1EC">
+  <meta name="description" content="Year Code 2027: a planner built on your birth date. Join the waitlist.">
+  <meta name="theme-color" content="#E3F4F4">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Sofia+Sans+Extra+Condensed:wght@300;400;500&family=Noto+Serif+Display:ital,wght@1,300;1,400&family=Inter:wght@400;500&display=swap" rel="stylesheet">
-<style>
-    /* Naujas stilius (brand-book/2027-dasa/brand-book-v4.html) */
-    :root { --bg:#F3F1EC; --ink:#111111; --line:#D9D6D0; --mid:#8C8A86; --white:#FFFFFF; }
-    * { box-sizing: border-box; margin: 0; padding: 0; }
+  <link href="https://fonts.googleapis.com/css2?family=Sofia+Sans+Extra+Condensed:wght@400;500;600&family=Noto+Serif+Display:ital,wght@1,300;1,400&display=swap" rel="stylesheet">
+  <style>
+    /* Planuoklio spalvos: numerologija/planuoklis/app/stilius.css (Lux v3) */
+    :root {
+      --ink:#3E2C4E; --deep:#2E2240; --sub:#7E7290;
+      --aq:#85CED1; --aqd:#2F9AA0; --pink:#F6B6CB; --pkd:#D96A93;
+      --duo:linear-gradient(120deg,#8FD5D8 0%,#B9DCE6 38%,#F3C2D4 70%,#F6B6CB 100%);
+      --duo-strong:linear-gradient(120deg,#6CC6CA 0%,#A7D5DF 40%,#F0AFC7 75%,#EE9DBB 100%);
+      --float:0 1px 1px rgba(62,44,78,.04),0 10px 24px -12px rgba(62,44,78,.18),0 34px 60px -34px rgba(62,44,78,.28),0 60px 90px -60px rgba(95,185,190,.55);
+      --ease:cubic-bezier(.16,.84,.24,1);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
     html { -webkit-text-size-adjust: 100%; }
     body {
-      background: var(--bg); color: var(--ink);
-      font: 400 18px/1.6 "Inter", system-ui, sans-serif;
-      min-height: 100svh; display: flex; align-items: center; justify-content: center;
-      padding: 32px 22px;
+      background: linear-gradient(165deg,#E3F4F4 0%,#F4EEF3 50%,#FBE6EE 100%);
+      color: var(--ink); min-height: 100svh;
+      font: 400 17px/1.6 -apple-system,"SF Pro Text","Helvetica Neue",system-ui,sans-serif;
+      -webkit-font-smoothing: antialiased; overflow-x: hidden;
     }
-    main { width: 100%; max-width: 460px; }
-    .zenklas { font-family: "Sofia Sans Extra Condensed", sans-serif; letter-spacing: 3px; color: var(--mid); font-size: 16px; text-transform: uppercase; }
-    h1 { font-family: "Sofia Sans Extra Condensed", sans-serif; font-weight: 400; font-size: 58px; line-height: .95; text-transform: uppercase; margin: 10px 0 6px; }
-    .serif { font-family: "Noto Serif Display", serif; font-style: italic; font-weight: 300; font-size: 30px; line-height: 1.15; margin-bottom: 20px; }
-    p { color: #3A3936; margin-bottom: 22px; }
-    form { display: flex; flex-direction: column; gap: 12px; }
-    input[type=email] {
-      font: inherit; padding: 16px 18px; border-radius: 0;
-      border: 1px solid var(--ink); background: var(--white); color: var(--ink);
-    }
-    input[type=email]::placeholder { color: var(--mid); }
+    .bg { position: fixed; inset: 0; pointer-events: none; z-index: 0; overflow: hidden; }
+    .bg i { position: absolute; border-radius: 50%; filter: blur(60px); opacity: .75; }
+    .bg i:nth-child(1){width:420px;height:420px;left:-160px;top:-120px;background:radial-gradient(circle,#7FD0D4,transparent 65%);animation:d1 22s ease-in-out infinite}
+    .bg i:nth-child(2){width:460px;height:460px;right:-200px;top:160px;background:radial-gradient(circle,#F7A9C4,transparent 65%);animation:d2 26s ease-in-out infinite}
+    .bg i:nth-child(3){width:380px;height:380px;left:-120px;bottom:-60px;background:radial-gradient(circle,#F9C9D8,transparent 65%);animation:d3 30s ease-in-out infinite}
+    .bg i:nth-child(4){width:340px;height:340px;right:-120px;bottom:120px;background:radial-gradient(circle,#9EDCDF,transparent 65%);animation:d1 34s ease-in-out infinite reverse}
+    @keyframes d1{50%{transform:translate(120px,180px) scale(1.15)}}
+    @keyframes d2{50%{transform:translate(-140px,140px) scale(.9)}}
+    @keyframes d3{50%{transform:translate(160px,-160px) scale(1.2)}}
+
+    main { position: relative; z-index: 1; width: 100%; max-width: 480px; margin: 0 auto; padding: 64px 20px 48px; }
+    .kalba { position: fixed; top: 14px; right: 16px; z-index: 3; font-family: "Sofia Sans Extra Condensed", sans-serif; letter-spacing: 2px; font-size: 18px;
+      background: rgba(255,255,255,.55); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); border-radius: 99px; padding: 4px 10px; }
+    .kalba a { color: var(--sub); text-decoration: none; padding: 4px 6px; }
+    .kalba a.aktyvi { color: var(--deep); font-weight: 600; }
+
+    .hero { position: relative; text-align: center; margin-bottom: 26px; }
+    .perlai { position: relative; height: 150px; margin-bottom: 6px; }
+    .perlai img { position: absolute; width: 96px; filter: drop-shadow(0 18px 22px rgba(62,44,78,.22)); animation: plauk 6s ease-in-out infinite; }
+    .perlai img:nth-child(1){ left: 50%; top: 4px; width: 112px; margin-left: -104px; }
+    .perlai img:nth-child(2){ left: 50%; top: 4px; width: 112px; margin-left: -8px; animation-delay: -3s; }
+    #gauta .perlai img:nth-child(1){ left: 6%; top: 46px; width: 78px; margin-left: 0; }
+    #gauta .perlai img:nth-child(2){ left: 50%; top: 0; width: 110px; margin-left: -55px; }
+    #gauta .perlai img:nth-child(3){ right: 6%; top: 40px; width: 82px; animation-delay: -4s; }
+    @keyframes plauk { 50% { transform: translateY(-10px) rotate(3deg); } }
+    .zenklas { font-family: "Sofia Sans Extra Condensed", sans-serif; letter-spacing: 3px; color: var(--sub); font-size: 16px; text-transform: uppercase; }
+    h1 { font-family: "Sofia Sans Extra Condensed", sans-serif; font-weight: 500; font-size: 66px; line-height: .92; text-transform: uppercase; margin: 8px 0 8px; color: var(--deep);
+      background: linear-gradient(120deg,#2E2240 0%,#3E2C4E 45%,#2F9AA0 75%,#D96A93 100%); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; }
+    .serif { font-family: "Noto Serif Display", serif; font-style: italic; font-weight: 300; font-size: 29px; line-height: 1.15; color: var(--ink); }
+
+    .kortele { background: rgba(255,255,255,.62); backdrop-filter: blur(26px); -webkit-backdrop-filter: blur(26px);
+      border: 1px solid rgba(255,255,255,.8); border-radius: 28px; padding: 24px 22px; margin-bottom: 16px; box-shadow: var(--float);
+      animation: kyla .9s var(--ease) both; }
+    .kortele:nth-of-type(2){animation-delay:.08s} .kortele:nth-of-type(3){animation-delay:.16s} .kortele:nth-of-type(4){animation-delay:.24s} .kortele:nth-of-type(5){animation-delay:.32s}
+    @keyframes kyla { from { opacity: 0; transform: translateY(24px); filter: blur(6px); } }
+    .kortele p { margin-bottom: 12px; color: var(--ink); }
+    .kortele p:last-child { margin-bottom: 0; }
+    .kortele strong { color: var(--deep); font-weight: 600; }
+    h2 { font-family: "Sofia Sans Extra Condensed", sans-serif; font-weight: 500; font-size: 34px; line-height: 1; text-transform: uppercase; color: var(--deep); margin-bottom: 12px; }
+    .ital { font-family: "Noto Serif Display", serif; font-style: italic; font-weight: 300; font-size: 22px; line-height: 1.3; color: var(--ink); }
+    ul.sarasas { list-style: none; display: flex; flex-direction: column; gap: 12px; }
+    ul.sarasas li { position: relative; padding-left: 30px; }
+    ul.sarasas li::before { content: ""; position: absolute; left: 0; top: 5px; width: 16px; height: 16px; border-radius: 50%; background: var(--duo-strong); box-shadow: 0 4px 10px -3px rgba(217,106,147,.5); }
+    .dovana { background: linear-gradient(140deg,rgba(255,255,255,.7),rgba(246,182,203,.35)); }
+
+    form { display: flex; flex-direction: column; gap: 12px; margin-top: 14px; }
+    input[type=email] { font: inherit; font-size: 17px; padding: 16px 18px; border-radius: 16px; border: 1px solid rgba(62,44,78,.15); background: rgba(255,255,255,.9); color: var(--deep); outline: none; }
+    input[type=email]:focus { border-color: var(--aqd); box-shadow: 0 0 0 4px rgba(133,206,209,.35); }
+    input[type=email]::placeholder { color: var(--sub); }
     button, .mygtukas {
-      font-family: "Sofia Sans Extra Condensed", sans-serif; font-weight: 500; font-size: 26px; letter-spacing: 2px; text-transform: uppercase;
-      padding: 14px 18px; border-radius: 0; border: 0; cursor: pointer;
-      background: var(--ink); color: var(--white); text-align: center; text-decoration: none; display: block;
+      position: relative; overflow: hidden; display: block; width: 100%; text-align: center; text-decoration: none; cursor: pointer;
+      font-family: "Sofia Sans Extra Condensed", sans-serif; font-weight: 600; font-size: 25px; letter-spacing: 2px; text-transform: uppercase;
+      padding: 15px 18px; border: 0; border-radius: 99px; color: var(--deep); background: var(--duo-strong);
+      box-shadow: 0 14px 30px -14px rgba(217,106,147,.7), 0 6px 14px -8px rgba(47,154,160,.6);
     }
-    button[disabled] { opacity: .6; cursor: default; }
+    button::after, .mygtukas::after { content: ""; position: absolute; top: 0; left: -60%; width: 40%; height: 100%;
+      background: linear-gradient(100deg,transparent,rgba(255,255,255,.65),transparent); transform: skewX(-20deg); animation: blyksnis 4.5s ease-in-out infinite; }
+    @keyframes blyksnis { 0%,60% { left: -60%; } 100% { left: 130%; } }
+    button[disabled] { opacity: .65; cursor: default; }
+    .mygtukas.antrinis { background: rgba(255,255,255,.75); box-shadow: none; border: 1px solid rgba(62,44,78,.15); }
     .paslepta { position: absolute; left: -9999px; }
-    .klaida { color: #9B3B2A; font-size: 15px; min-height: 1em; }
-    .smulkiai { font-size: 14px; color: var(--mid); margin-top: 16px; border-top: 1px solid var(--line); padding-top: 14px; }
+    .klaida { color: #B3456E; font-size: 15px; min-height: 1em; }
+    .smulkiai { font-size: 14px; color: var(--sub); margin-top: 10px; }
+    .parasas { text-align: center; font-family: "Noto Serif Display", serif; font-style: italic; font-size: 20px; color: var(--ink); margin-top: 6px; }
+    .parasas span { display: block; font-family: "Sofia Sans Extra Condensed", sans-serif; font-style: normal; letter-spacing: 3px; font-size: 14px; color: var(--sub); text-transform: uppercase; margin-top: 4px; }
     #gauta { display: none; }
-    .kalba { position: fixed; top: 16px; right: 18px; font-family: "Sofia Sans Extra Condensed", sans-serif; letter-spacing: 2px; font-size: 18px; }
-    .kalba a { color: var(--mid); text-decoration: none; padding: 4px; }
-    .kalba a.aktyvi { color: var(--ink); border-bottom: 1px solid var(--ink); }
-    .knygos { display: flex; flex-direction: column; gap: 12px; }
-    .tesinys { margin-top: 34px; padding-top: 22px; border-top: 1px solid var(--ink); }
-    h2 { font-family: "Sofia Sans Extra Condensed", sans-serif; font-weight: 400; font-size: 40px; line-height: 1; text-transform: uppercase; margin: 8px 0 12px; }
-    .mygtukas.antrinis { background: transparent; color: var(--ink); border: 1px solid var(--ink); }
+    @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; } }
   </style>
 </head>
 <body>
+<div class="bg"><i></i><i></i><i></i><i></i></div>
 <div class="kalba"><a href="?lang=lt" data-l="lt">LT</a> <a href="?lang=en" data-l="en">EN</a></div>
 <main>
-  <section id="forma-blokas">
-    <div class="zenklas" data-t="zenklas"></div>
-    <h1>Year Code 2027</h1>
-    <div class="serif" data-t="serif"></div>
-    <p data-t="tekstas"></p>
-    <form id="forma" novalidate>
-      <input type="email" name="email" autocomplete="email" required>
-      <input class="paslepta" type="text" name="svetaine" tabindex="-1" autocomplete="off" aria-hidden="true">
-      <button type="submit" data-t="mygtukas"></button>
-      <div class="klaida" id="klaida"></div>
-    </form>
-    <div class="smulkiai" data-t="smulkiai"></div>
-  </section>
-  <section id="gauta">
-    <div class="zenklas" data-t="aciu"></div>
-    <h1 data-t="gautaH"></h1>
-    <div class="serif" data-t="gautaSerif"></div>
-    <p data-t="gautaTekstas"></p>
-  </section>
+  <div id="forma-blokas">
+    <header class="hero">
+      <div class="perlai" aria-hidden="true">
+        <img src="img/n2.webp" alt=""><img src="img/n7.webp" alt="">
+      </div>
+      <div class="zenklas" data-t="zenklas"></div>
+      <h1>Year Code 2027</h1>
+      <div class="serif" data-t="serif"></div>
+    </header>
+
+    <section class="kortele">
+      <p class="ital" data-t="pacing"></p>
+      <p data-t="tiesa"></p>
+    </section>
+
+    <section class="kortele">
+      <h2 data-t="kasH"></h2>
+      <p data-t="kasTekstas"></p>
+      <ul class="sarasas" id="sarasas"></ul>
+    </section>
+
+    <section class="kortele">
+      <p class="ital" data-t="isivaizduok"></p>
+    </section>
+
+    <section class="kortele dovana">
+      <h2 data-t="dovanaH"></h2>
+      <p data-t="dovanaTekstas"></p>
+    </section>
+
+    <section class="kortele" id="registracija">
+      <h2 data-t="formaH"></h2>
+      <p data-t="formaTekstas"></p>
+      <form id="forma" novalidate>
+        <input type="email" name="email" autocomplete="email" required>
+        <input class="paslepta" type="text" name="svetaine" tabindex="-1" autocomplete="off" aria-hidden="true">
+        <button type="submit" data-t="mygtukas"></button>
+        <div class="klaida" id="klaida"></div>
+      </form>
+      <div class="smulkiai" data-t="smulkiai"></div>
+    </section>
+    <div class="parasas">Kristina<span>@kristina_meseguer</span></div>
+  </div>
+
+  <div id="gauta">
+    <header class="hero">
+      <div class="perlai" aria-hidden="true">
+        <img src="img/m9.webp" alt=""><img src="img/m3.webp" alt=""><img src="img/m6.webp" alt="">
+      </div>
+      <div class="zenklas" data-t="aciu"></div>
+      <h1 data-t="gautaH"></h1>
+      <div class="serif" data-t="gautaSerif"></div>
+    </header>
+    <section class="kortele">
+      <p data-t="gautaTekstas"></p>
+    </section>
+    <section class="kortele dovana">
+      <h2 data-t="dalintisH"></h2>
+      <p data-t="dalintisTekstas"></p>
+      <form><button type="button" id="dalintis" data-t="dalintisMygtukas"></button></form>
+    </section>
+  </div>
 </main>
 <script>
   const T = {
     lt: {
       zenklas: "// laukiančiųjų sąrašas //",
-      serif: "planuoklis pagal jūsų gimimo datą",
-      tekstas: "Sukūriau 2027 metų planuoklį pagal numerologiją. Jame jūsų asmeniniai metai, kiekvienas mėnuo ir dienos, kurios bus jūsų pusėje. Dabar jį baigiu, tai palikite el. paštą ir jūs gausite jį pirmi, kai tik bus paruoštas.",
+      serif: "metai, kuriuos šįkart išlaikysite",
+      pacing: "Jūs jau žinote tą jausmą. Sausio 1-ąją naujas sąsiuvinis, didelis sąrašas ir „šiais metais tikrai“. O vasario viduryje sąsiuvinis guli stalčiuje.",
+      tiesa: "Problema ne jūsų valioje. Jūs tiesiog planuojate prieš savo ritmą. Kai žinote, kurios dienos jums duoda jėgų, o kurios prašo sulėtinti, disciplina nebereikalauja tiek kovos.",
+      kasH: "Kas tai yra",
+      kasTekstas: "Year Code 2027 yra planuoklis jūsų telefone, sudėliotas pagal jūsų gimimo datą. Ne bendras horoskopas visiems, o jūsų asmeniniai metai.",
+      sarasas: [
+        "Jūsų skaičių portretas ir ką jums atneša 2027 metai",
+        "Kiekvienos dienos skaičius: kada pradėti naują, kada užbaigti, kada pailsėti",
+        "Tikslai, sudalinti į mažus žingsnius, kurių laikotės kasdien",
+        "Įpročiai, sportas, maistas, norai ir ramybės pratimai vienoje vietoje",
+        "Mėnesio suvestinė, kuri pati parodo, kiek jau nuėjote"
+      ],
+      isivaizduok: "Įsivaizduokite 2027-ųjų gruodį. Atsiverčiate planuoklį ir matote visus metus: kiek kartų sportavote, kiek tikslų užbaigėte, kurie norai išsipildė. Ir galvojate: šįkart aš tai padariau.",
+      dovanaH: "Arba dovana",
+      dovanaTekstas: "Ar turite žmogų, kuris kasmet sako „nuo pirmadienio“? Draugę, mamą, sesę ar vyrą? Tai dovana, kuri neatsibos po savaitės, nes ji kalba būtent apie jį, pagal jo paties gimimo datą. Su ja jūs dovanojate ne daiktą, o geresnius metus.",
+      formaH: "Būkite pirmi",
+      formaTekstas: "Planuoklį baigiu paskutiniais darbais. Palikite el. paštą dabar, ir kai tik jis atsidarys, nuorodą gausite pirmi, dar prieš visus kitus.",
       vieta: "Jūsų el. paštas",
-      mygtukas: "Įrašykite mane",
+      mygtukas: "Noriu būti sąraše",
       siunciu: "Siunčiu…",
-      smulkiai: "El. paštą naudosiu tik savo laiškams, atsisakyti galėsite bet kada.",
+      smulkiai: "El. paštą naudosiu tik savo laiškams. Atsisakyti galėsite bet kada, vienu paspaudimu.",
       blogas: "Patikrinkite el. pašto adresą.",
       klaida: "Nepavyko, pabandykite dar kartą po minutės.",
       aciu: "// ačiū //",
       gautaH: "Jūs sąraše",
-      gautaSerif: "laišką gausite pirmi",
-      gautaTekstas: "Kai planuoklis bus paruoštas, atsiųsiu jį į jūsų el. paštą. Jei laiško nerasite, pažiūrėkite ir į Reklamų ar Šlamšto aplanką."
+      gautaSerif: "jūsų 2027-ieji jau prasidėjo",
+      gautaTekstas: "Kai planuoklis atsidarys, atsiųsiu nuorodą į jūsų el. paštą. Jei laiško nerasite, pažiūrėkite ir į Reklamų ar Šlamšto aplanką.",
+      dalintisH: "Pradėkite metus kartu",
+      dalintisTekstas: "Su kuo norėtumėte laikytis tikslų kartu? Nusiųskite jam šią nuorodą. Kartu laikytis daug lengviau nei vienam.",
+      dalintisMygtukas: "Pasidalinti nuoroda",
+      dalintisTekstasZinutei: "Radau planuoklį 2027 metams pagal gimimo datą, užsirašyk ir laikysimės kartu:",
+      nukopijuota: "Nuoroda nukopijuota"
     },
     en: {
       zenklas: "// waitlist //",
-      serif: "a planner built on your birth date",
-      tekstas: "I made a 2027 planner based on numerology. It shows your personal year, every month and the days that will be on your side. I'm finishing it now, so leave your email and you'll be the first to get it when it's ready.",
+      serif: "the year you finally keep",
+      pacing: "You already know the feeling. January 1st: a new notebook, a long list and \u201cthis year for real\u201d. By mid February that notebook is sitting in a drawer.",
+      tiesa: "It's not your willpower. You've just been planning against your own rhythm. Once you know which days give you energy and which ones ask you to slow down, discipline stops feeling like a fight.",
+      kasH: "What it is",
+      kasTekstas: "Year Code 2027 is a planner on your phone, built on your birth date. Not a horoscope for everyone, but your own personal year.",
+      sarasas: [
+        "Your numbers portrait and what 2027 brings you",
+        "The number of every day: when to start, when to finish, when to rest",
+        "Goals broken into small steps you can keep every day",
+        "Habits, workouts, food, wishes and calm exercises in one place",
+        "A monthly summary that shows you how far you've come"
+      ],
+      isivaizduok: "Picture December 2027. You open your planner and see the whole year: how many times you trained, how many goals you finished, which wishes came true. And you think: this time I did it.",
+      dovanaH: "Or a gift",
+      dovanaTekstas: "Do you know someone who says \u201cstarting Monday\u201d every year? A friend, your mum, your sister, your partner? This gift won't be forgotten after a week, because it's about them, built on their own birth date. You're not giving a thing, you're giving a better year.",
+      formaH: "Be the first",
+      formaTekstas: "I'm putting the final touches on the planner. Leave your email now and the moment it opens, you'll get the link first, before anyone else.",
       vieta: "Your email",
-      mygtukas: "Join the waitlist",
+      mygtukas: "Add me to the list",
       siunciu: "Sending…",
-      smulkiai: "I'll only use your email for my own letters. You can unsubscribe any time.",
+      smulkiai: "I'll only use your email for my own letters. Unsubscribe any time with one click.",
       blogas: "Please check your email address.",
       klaida: "Something went wrong, please try again in a minute.",
       aciu: "// thank you //",
       gautaH: "You're on the list",
-      gautaSerif: "you'll hear from me first",
-      gautaTekstas: "As soon as the planner is ready, I'll send it to your inbox. If you can't find my email, check your Promotions or Spam folder."
+      gautaSerif: "your 2027 has already started",
+      gautaTekstas: "When the planner opens, I'll send the link to your inbox. If you can't find my email, check your Promotions or Spam folder.",
+      dalintisH: "Start the year together",
+      dalintisTekstas: "Who would you like to keep your goals with? Send them this link. It's so much easier together than alone.",
+      dalintisMygtukas: "Share the link",
+      dalintisTekstasZinutei: "Found a 2027 planner built on your birth date, join the list and let's keep our goals together:",
+      nukopijuota: "Link copied"
     }
   };
   const q = new URLSearchParams(location.search);
@@ -113,6 +243,8 @@
   const t = T[lang];
   document.documentElement.lang = lang;
   document.querySelectorAll("[data-t]").forEach(el => el.textContent = t[el.dataset.t]);
+  const ul = document.getElementById("sarasas");
+  t.sarasas.forEach(s => { const li = document.createElement("li"); li.textContent = s; ul.appendChild(li); });
   document.querySelectorAll(".kalba a").forEach(a => {
     if (a.dataset.l === lang) a.classList.add("aktyvi");
     const u = new URLSearchParams(location.search); u.set("lang", a.dataset.l); a.href = "?" + u.toString();
@@ -122,7 +254,6 @@
   const klaida = document.getElementById("klaida");
   const pradzia = Date.now();
   const is = (q.get("is") || "bio").replace(/[^a-z0-9-]/gi, "").slice(0, 30);
-
   forma.addEventListener("submit", async (e) => {
     e.preventDefault();
     const pastas = forma.email.value.trim();
@@ -144,6 +275,15 @@
     if (!ok) { mygtukas.disabled = false; mygtukas.textContent = t.mygtukas; return; }
     document.getElementById("forma-blokas").style.display = "none";
     document.getElementById("gauta").style.display = "block";
+    window.scrollTo(0, 0);
+  });
+  document.getElementById("dalintis").addEventListener("click", async (e) => {
+    const url = location.origin + "/waitlist?lang=" + lang + "&is=draugas";
+    try {
+      if (navigator.share) { await navigator.share({ title: "Year Code 2027", text: t.dalintisTekstasZinutei, url }); return; }
+      await navigator.clipboard.writeText(t.dalintisTekstasZinutei + " " + url);
+      e.target.textContent = t.nukopijuota;
+    } catch (err) {}
   });
 </script>
 </body>
